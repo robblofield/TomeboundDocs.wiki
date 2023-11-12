@@ -3,7 +3,7 @@
 ###### Author: Rob Blofield
 
 * Textures: 4k Texture Set (BaseColour, NormalMap, EmissionMap)
-* Location: Tomebound/CloudStorage/Meshes(or Textures)/Environment/Doorway
+* Location: Tomebound/CloudStorage/Textures/Environment/Doorway
 ###### Last Updated: 12/11/2023
 ## Overview
 *This collection of textures is used as the sole texture set for the in-game doorway prefabs.*
