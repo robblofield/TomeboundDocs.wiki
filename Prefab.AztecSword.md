@@ -1,16 +1,14 @@
 # Prefab.Doorway_Start and Prefab.Doorway_Goal
-###### Author: Rob Blofield
+###### Author: Jacob Messer
 
 * Polycount: 4150 triangles
 * Textures: 4k Texture Set (BaseColour, NormalMap, EmissionMap)
-* Location: Tomebound/CloudStorage/Meshes(or Textures)/Environment/Doorway
+* Location: Tomebound/CloudStorage/Meshes(or Textures)/Props/AztecSword
 ###### Last Updated: 16/11/2023
 ## Overview
 *This collection of models, textures, materials and scripts forms the in-game doorway prefabs. There are two prefabs that share meshes (8 total) and a texture set (3 total).*
 
 <img src="https://github.com/robblofield/TomeboundDocs/assets/74617569/18958e5d-3039-4b55-a4c9-3473d1676c37" width="350">
-
-<img src="https://github.com/robblofield/TomeboundDocs/assets/141638136/c74a2832-1050-46eb-948e-f9a6fdb22a51" width="350">
 
 *Doorway_Goal(left) and Doorway_Start(right)*
 
