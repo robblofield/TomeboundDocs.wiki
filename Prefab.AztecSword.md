@@ -10,7 +10,7 @@
 
 <img src="https://github.com/robblofield/TomeboundDocs/assets/74617569/18958e5d-3039-4b55-a4c9-3473d1676c37" width="350">
 
-*Doorway_Goal(left) and Doorway_Start(right)*
+*AztecSword Wireframe(left) and AztecSword Textured(right)*
 
 ## Dependencies for Doorway_Start
 Meshes:
