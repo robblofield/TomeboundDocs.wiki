@@ -1,8 +1,8 @@
-# Prefab.Doorway_Start and Prefab.Doorway_Goal
+# Props.AztecSword
 ###### Author: Jacob Messer
 
-* Polycount: 4150 triangles
-* Textures: 4k Texture Set (BaseColour, NormalMap, EmissionMap)
+* Polycount: 3078 triangles
+* Textures: 4k Texture Set (BaseColour, NormalMap)
 * Location: Tomebound/CloudStorage/Meshes(or Textures)/Props/AztecSword
 ###### Last Updated: 16/11/2023
 ## Overview
@@ -12,33 +12,6 @@
 
 *AztecSword Wireframe(left) and AztecSword Textured(right)*
 
-## Dependencies for Doorway_Start
-Meshes:
-* SM_Archway.fbx
-* SM_StairsUp.fbx
-* SM_VoidUp.fbx
-  
-Textures:
-* Doorway_BaseColour.png
-* Doorway_NormalMap.png
-* Doorway_EmissionMap.png
-  
-Materials:
-* M_Doorway.mat
-* M_Void.mat
-  
-Scripts:
-* N/A
-
-## Dependencies for Doorway_Goal
-Meshes:
-* SM_Archway.fbx
-* SM_StairsDown.fbx
-* SM_VoidDown.fbx
-* SM_Floorplate.fbx
-* SM_Rock1.fbx
-* SM_Rock2.fbx
-  
 Textures:
 * Props1_BaseColour.png
 * Props1_NormalMap.png
