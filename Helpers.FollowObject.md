@@ -8,13 +8,18 @@
 N/A
 
 ## Contents
+* Use case
 * Breakdown of code
   * Variables
   * Update()
   * LateUpdate()
   * SetPosition()
   * SetRotation()
+* Future Expansion
 * Full Code Reference
+
+## Use case
+This is a modular script, it is designed to be used in many different cases where you need an object in the scene to follow the movement of another object, or individual values of the target object (x/y/z position and rotation. It is planned to expand this script to include more useful modular tools. see the future expansion section below.
 
 ## Breakdown of Code
 ## Variables
@@ -94,4 +99,33 @@ public void SetPosition()
 
 }
 ```
-The value for destination.x/y/z are set depending on whether the booleans for "follow
+The value for destination.x/y/z are set depending on whether the booleans for "followPos.x/y/z" are enabled in the inspector.
+
+## SetRotation()
+
+A method to handle the calculation and transition to the desired rotation. The values are calculated between the object's original values and the values of the target object as directed by the bool variables.
+```C#
+ public void SetRotation()
+ {
+     if (!lockRotation)
+     {
+         if (followRotX)
+         {
+             destRotation.x = (followTarget.transform.rotation.x);
+         }
+         if (followRotY)
+         {
+             destRotation.y = (followTarget.transform.rotation.y);
+         }
+         if (followRotZ)
+         {
+             destRotation.z = (followTarget.transform.rotation.z);
+         }
+         transform.rotation = destRotation;
+     }
+     else
+     {
+         transform.rotation = Quaternion.identity;
+     }
+```
+The value for destRotation.x/y/z are set depending on whether the booleans for "followRot.x/y/z" are enabled in the inspector.
