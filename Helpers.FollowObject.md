@@ -129,3 +129,8 @@ A method to handle the calculation and transition to the desired rotation. The v
      }
 ```
 The value for destRotation.x/y/z are set depending on whether the booleans for "followRot.x/y/z" are enabled in the inspector.
+
+## Future Expansion
+This script is intended to be expanded upon as a general purpose follow object tool. Additional functionality that will be added to this script include:
+* Object offset - A set distance in x/y/x space from the original object
+* Invert Movement (x/y/z) - an option to invert/mirror movements in a given axis
