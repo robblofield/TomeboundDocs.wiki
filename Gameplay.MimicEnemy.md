@@ -112,7 +112,6 @@ If playerObject2 is moving, it updates playerTransform to target playerObject2.
 Describe any plans to expand the script in the future with further functionality
 
 ## Full Code Reference
-Paste the full script below within the code block area.
 ```C#
 using UnityEngine;
 
