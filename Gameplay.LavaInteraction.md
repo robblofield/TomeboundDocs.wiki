@@ -5,7 +5,7 @@
 *This script enables a push block to be turned into a stepping stone when it makes contact with lava.*
 
 ## Dependencies
-N/A
+* Prefab.Lava
 
 ## Contents
 * Use case
