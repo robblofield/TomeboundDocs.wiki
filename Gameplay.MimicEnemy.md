@@ -103,13 +103,16 @@ This method is executed once when the script starts. It checks if both player Ga
     }
 }
 
+```
+
 This method is executed every frame. It starts by checking if isFollowing is true, if so it then calculates the movement direction based on the change in the player's position. It then mimics the player's movement by updating the enemy's position using Vector3.MoveTowards and updates previousPlayerPosition for the next frame. Following this it checks if either player is currently moving (isMoving is part of the gridBasedMovement script):
 
 If playerObject1 is moving, it updates playerTransform to target playerObject1.
 If playerObject2 is moving, it updates playerTransform to target playerObject2.
 
 ## Future Expansion
-Describe any plans to expand the script in the future with further functionality
+N/A
+
 
 ## Full Code Reference
 ```C#
