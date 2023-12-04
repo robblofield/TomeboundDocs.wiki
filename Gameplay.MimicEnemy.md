@@ -41,8 +41,7 @@ private Vector3 previousPlayerPosition;
 
 public float movementSpeed = 5f; 
 ```
-**[SerializeField] private GameObject playerObject1: **
-**[SerializeField] private GameObject playerObject2: **
+**[SerializeField] private GameObject playerObject1 & [SerializeField] private GameObject playerObject2:**
 
 These lines declare two private GameObject variables, playerObject1 and playerObject2 - both of which are editable within the inspector where the relevant GameObjects will be applied.
 
