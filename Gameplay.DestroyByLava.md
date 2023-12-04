@@ -30,7 +30,7 @@ public class DestroyByLava : MonoBehaviour
 ```
 ## OnTriggerEnter(Collider other)
 ```C#
-          private void OnTriggerEnter(Collider other)
+private void OnTriggerEnter(Collider other)
     {
        
         if (other.CompareTag("Lava"))
