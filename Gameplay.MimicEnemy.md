@@ -2,7 +2,7 @@
 ###### Author: Shahrzad Beevis
 ###### Last Updated: 04/12/2023
 ## Overview
-* A script that controls a 'mimic enemy', making the game object it is attached to copy the players movements based on movement direction.*
+* A script that controls a 'mimic enemy', making the GameObject it is attached to mimic the players movements based on movement direction.
 
 ## Dependencies
 N/A
@@ -13,9 +13,8 @@ N/A
   * Using Statements
   * Class Declaration
   * Variables
-  * Method/Function_1()
-  * Method/Function_2()
-  * Method/Function_3()
+  * Method/Start()
+  * Method/Update()
 * Future Expansion
 * Full Code Reference
 
@@ -42,10 +41,8 @@ private Vector3 previousPlayerPosition;
 
 public float movementSpeed = 5f; 
 ```
-**GameObject exampleGo:**
-
-**[SerializeField] private GameObject playerObject1 
-[SerializeField] private GameObject playerObject2: **
+**[SerializeField] private GameObject playerObject1: **
+**[SerializeField] private GameObject playerObject2: **
 
 These lines declare two private GameObject variables, playerObject1 and playerObject2 - both of which are editable within the inspector where the relevant GameObjects will be applied.
 
