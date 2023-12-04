@@ -49,7 +49,7 @@ public class LavaInteraction : MonoBehaviour
 ```
 ## OnTriggerEnter(Collider other)
 ```C#
-          private void OnTriggerEnter(Collider other)
+private void OnTriggerEnter(Collider other)
  {
      
      if (other.CompareTag(triggeringObjectTag))
