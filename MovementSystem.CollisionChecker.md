@@ -12,9 +12,9 @@
   * CheckCollidingObject()
 * Full Code Reference
 
-##Breakdown of code
+## Breakdown of code
 
-##Variables
+## Variables
 ```C#
     public float rayLength = 1.25f;
     public GameObject collidingObject;
@@ -38,7 +38,7 @@ This boolean decides whether the target object can phase through any collider or
 **public bool ignoreCollider**
 This boolean decides whether the target object can phase through any collider with the tag "Player".
 
-##public bool CheckCollidingObject()
+## public bool CheckCollidingObject()
 This is a public boolean method that spawns raycast from the target object to a specific direction and gets a reference of a collided object if it has collided.
 
 *N.B - This method is called outside of this script.*
