@@ -105,6 +105,7 @@ A coroutine to handle the rotation of the target object.
 ```
 
 ### TurnObject() Initializing Variables
+
 ```C#
         float elapsedTime = 0;
         Vector3 targetDirection = new Vector3(direction.x - transform.position.x, 0, direction.z - transform.position.z);
@@ -113,6 +114,7 @@ A coroutine to handle the rotation of the target object.
 * It gets targetDirection by subtracting x and z axis of the direction parameter with its own position.
 
 ### TurnObject() Use custom duration or default hoverDuration
+
 ```C#
         if(duration < 0){
             duration = Mathf.Abs(hoverDuration);
@@ -121,6 +123,7 @@ A coroutine to handle the rotation of the target object.
 The parameter duration is originally set to -1 so that this coroutine can either be called with default hoverDuration (Absolute value) or custom duration if necessary.
 
 ### TurnObject() Execute transition via Quaternion.Slerp()
+
 ```C#
         while (elapsedTime < duration)
         {
