@@ -71,6 +71,7 @@ A standard reference to the CollisionChecker.cs
 
 
 ## Awake()
+Finds the gameManager from the active scene and stores a reference to it. Then adds its own transform to the allTransforms.
 ```C#
     void Awake()
     {
@@ -78,9 +79,10 @@ A standard reference to the CollisionChecker.cs
         allTransforms.Add(transform);
     }
 ```
-Finds the gameManager from the active scene and stores a reference to it. Then adds its own transform to the allTransforms.
 
 ## TurnObject()
+A coroutine to handle the rotation of the target object.
+*N.B - This coroutine is called outside of this script.*
 
 ```C#
     public IEnumerator TurnObject(Vector3 direction, float duration = -1)
@@ -100,8 +102,6 @@ Finds the gameManager from the active scene and stores a reference to it. Then a
     }
 ```
 
-A coroutine to handle the rotation of the target object.
-
 ### TurnObject() Initializing Variables
 * It resets elapsedTime variable to 0.
 * It gets targetDirection by subtracting x and z axis of the direction parameter with its own position.
@@ -120,7 +120,6 @@ During the while loop, elapsedTime increases.
 If for any reason the while loop has ended but the object has not reached its intended angle, a failsafe system to rotate the object to targetDirection instantly.
 
 
-*N.B - This coroutine is called outside of this script.*
 
 
 ## MoveObject()
@@ -207,6 +206,12 @@ A coroutine to handle the movement of the target object. A breakdown of this cod
     }
 ```
 ### MoveObject() Initializing Variables
+C#```
+   if(!isMoving){
+            isMoving = true;
+            float elapsedTime = 0;
+            int obstructedNum = 0;
+```
 The codeblock is mostly contained within an "if(!isMoving)" statement to ensure code is only executed while the object is stationary.
 * Boolean isMoving is set to true.
 * float elapsedTime is restarted by setting it to 0.
@@ -214,54 +219,113 @@ The codeblock is mostly contained within an "if(!isMoving)" statement to ensure 
 * targetPos takes the "direction" parameter fed into the coroutine and adds it to the origPos
 
 ### MoveObject() Use hoverDuration or custom duration
-The parameter duration is originally set to -1 so that this coroutine can either be called with default hoverDuration (Absolute value) or custom duration if necessary.
-
-### MoveObject() Check for collision via Physics.Raycast()
-
-```C#
-if (!Physics.Raycast(transform.position, direction, rayLength) || ignoreCollider)
-            {
-                isMoving = true;
+C#```
+            if(duration < 0){
+                duration = hoverDuration;
             }
 ```
-A ray is cast between the "transform.position" and "direction" at a set length. If the ray hits something, or we have the "ignoreCollider" bool set for debugging or edge cases (e.g enemies traveling through objects), isMoving is set to true.
+The parameter duration is originally set to -1 so that this coroutine can either be called with default hoverDuration (Absolute value) or custom duration if necessary.
+
+### MoveObject() Check for collisions of each objects via CollisionChecker.cs
+
+```C#
+          for(int i = 0; i < allTransforms.Count; i++){
+                //Collects all original/target positions from all the transforms in sync
+                origPoses.Add(allTransforms[i].position);
+                targetPoses.Add(origPoses[i] + direction);
+                
+                //Running Raycast to check whether any colliders are in the way
+                if(collision.CheckCollidingObject(allTransforms[i], direction, null))
+                {
+                    obstructedNum++;
+                    for(int n = 0; n < allTransforms.Count; n++){
+                        if(collision.collidingObject.transform == allTransforms[n]){
+                            isMoving = true;
+                            obstructedNum--;
+                        }
+                    }
+                }
+            }
+            if(obstructedNum > 0){
+                isMoving = false;
+            }
+```
+The for loop goes on until running raycast on all the object in the list allTransforms. 
+A ray is cast between the "transform.position" and "direction" at a set length. 
+
+If the ray hits something, the integer obstructedNum is incremented, unless the collided object is one of the list allTransforms. 
+
+If the ray hits nothing, obstructedNum is decremented.
+
+After the for loop, if the number of objects that collided with the raycast is more than 0, isMoving is set to false.
 
 
 ### MoveObject() Execute transition via Vector3.Lerp and Quaternion.Slerp
 
 ```C#
-if (isMoving)
+            if (isMoving)
             {
-                while (elapsedTime < hoverDuration)
+                while (elapsedTime < duration)
                 {
-                    transform.position = Vector3.Lerp(origPos, targetPos, (elapsedTime / hoverDuration));
-                    if (!lockRotation)
-                    {
-                        transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(direction), (elapsedTime / hoverDuration));
+                    for (int i = 0; i < allTransforms.Count; i++){
+                        if(targetPoses[i].x + targetPoses[i].z == origPoses[i].x + origPoses[i].z){
+                            origPoses[i] = new Vector3(allTransforms[i].position.x, origPoses[i].y, allTransforms[i].position.z);
+                            targetPoses[i] = new Vector3(allTransforms[i].position.x, targetPoses[i].y, allTransforms[i].position.z);
+                        }
+                        if(targetPoses[i].y == origPoses[i].y){
+                            origPoses[i] = new Vector3(origPoses[i].x, allTransforms[i].position.y, origPoses[i].z);
+                            targetPoses[i] = new Vector3(targetPoses[i].x, allTransforms[i].position.y, targetPoses[i].z);
+                        }
+                        allTransforms[i].position = Vector3.Lerp(origPoses[i], targetPoses[i], (elapsedTime / duration));
+                        if (!lockRotation && allTransforms.Count <= 1)
+                        {
+                            allTransforms[i].rotation = Quaternion.Slerp(allTransforms[i].rotation, Quaternion.LookRotation(direction), (elapsedTime / duration));
+                        }
+                        
+                        
+                        
                     }
-
                     elapsedTime += Time.deltaTime;
                     yield return null;
                 }
 ```
-A while loop that runs for the duration of "hoverDuration" (a float determining how long the transition from origPos to targetPos should take).
+The codeblock is mostly contained within an if statement to make sure none of the objects is in their way and isMoving is still true.
+
+A while loop that runs for the duration (a float determining how long the transition from origPos to targetPos should take).
+
+The for loop goes on until the transition of every object in the list allTransforms is completed. 
+
+If the x or z axis of origPos or targetPos is the equal then it updates x or z axis of its position. It's mainly utilised when other MoveObject() for yAxis called while this coroutine is still executing.
+
+If the y axis of origPos or targetPos is the equal then it updates y axis of its position. It's mainly utilised when other MoveObject() for x or z axis called while this coroutine is still executing.
 
 The object Lerps between origPos and targetPos over the "elapsedTime" divided by "hoverDuration" in order to set the transition value to a percentage of completion.
 
-In cases where objects are not supposed to rotate (e.g. player holding book, the book itself, grabbed objects) their rotation is locked. If the object does not have locked rotation, we rotate them towards their direction of travel via Quaternion.Slerp.
+In cases where objects are not supposed to rotate (e.g. player holding book, the book itself, grabbed objects) their rotation is locked. If the object does not have locked rotation or the length of the list allTransforms is less or equal to 1, we rotate them towards their direction of travel via Quaternion.Slerp().
 
 During the while loop, elapsedTime increases.
 
 ### MoveObject() Failsafe - teleport to target
 ```C#
-                transform.position = targetPos;
-
-                if (!lockRotation)
-                {
-                    transform.rotation = Quaternion.LookRotation(direction);
+                for (int i = 0; i < allTransforms.Count; i++){
+                    allTransforms[i].position = targetPoses[i];
+                    if (!lockRotation && allTransforms.Count <= 1)
+                    {
+                        allTransforms[i].rotation = Quaternion.LookRotation(direction);
+                    }
+                    
                 }
 ```
-If for any reason the while loop has ended but the object has not reached its intended location, a failsafe system to teleport the object to targetPos and set it's final rotation is executed.
+If for any reason the while loop has ended but objects have not reached their intended location, a failsafe system to teleport all the objects to their targetPos and set their final rotation is executed.
+
+### MoveObject() Clear origPoses and targetPoses
+C#```
+            }
+            origPoses.Clear();
+            targetPoses.Clear();
+        }
+```
+After the end of for loop, all the data within the list for the original positions and target positions are cleared for the next coroutine.
 
 ### MoveObject() End Coroutine
 ```C#
