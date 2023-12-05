@@ -122,6 +122,10 @@ Variable indicating whether the enemy is currently frozen.
 
 Variable noting the time at which the enemy was frozen.
 
+**public GameManager gameManager:**
+
+Variable referencing the GameManager script
+
 ## Start()
 ```C#
    private void Start()
@@ -175,7 +179,7 @@ private void Patrol()
 
     foreach (Collider collider in colliders)
     {
-        if (collider.CompareTag("Player2"))
+        if (collider.CompareTag("Player"))
         {
             isPatrolling = false;
 
@@ -196,7 +200,7 @@ This method handles the logic for enemy patrolling behaviour. It calculates a po
 ```C#
 private void BlockPlayer()
 {
-    Vector3 playerPosition = GameObject.FindGameObjectWithTag("Player2").transform.position;
+    Vector3 playerPosition = gameManager.controllingObject.transform.position;
     Vector3 newPosition = new Vector3(playerPosition.x, transform.position.y, transform.position.z);
     transform.position = Vector3.MoveTowards(transform.position, newPosition, blockingSpeed * Time.deltaTime);
 
@@ -214,7 +218,7 @@ private void BlockPlayer()
     }
 }
 ```
-This method handles the logic for blocking the player. It works to move the enemy to be in line with the player on the x-axis. It also checks if the player is still within the detection radius; if not, it resumes patrolling.
+This method handles the logic for blocking the player. It works to move the enemy to be in line with the player on the x-axis, it calls the variable controllingObject from the GameManager script and uses this as reference for the player position. It also checks if the player is still within the detection radius; if not, it resumes patrolling.
 
 ## ToggleObjectStates()
 ```C#
@@ -268,7 +272,7 @@ private void CheckFrozenDuration()
 {
     if (Time.time - timeFrozen >= freezeDuration)
     {
-        Vector3 playerPosition = GameObject.FindGameObjectWithTag("Player2").transform.position;
+        Vector3 playerPosition = gameManager.controllingObject.transform.position;
         float distanceToPlayer = Vector3.Distance(transform.position, playerPosition);
 
         if (distanceToPlayer <= Mathf.Max(detectionRadiusX, detectionRadiusY))
@@ -324,6 +328,8 @@ public class EnemyPatrol : MonoBehaviour
     public float freezeDuration = 5f;
     private bool isFrozen = false;
     private float timeFrozen;
+
+public GameManager gameManager;
 
     private void Start()
     {
@@ -381,7 +387,7 @@ public class EnemyPatrol : MonoBehaviour
 
     private void BlockPlayer()
     {
-        Vector3 playerPosition = GameObject.FindGameObjectWithTag("Player2").transform.position;
+        Vector3 playerPosition = gameManager.controllingObject.transform.position;
         Vector3 newPosition = new Vector3(playerPosition.x, transform.position.y, transform.position.z);
         transform.position = Vector3.MoveTowards(transform.position, newPosition, blockingSpeed * Time.deltaTime);
 
@@ -436,7 +442,7 @@ public class EnemyPatrol : MonoBehaviour
     {
         if (Time.time - timeFrozen >= freezeDuration)
         {
-            Vector3 playerPosition = GameObject.FindGameObjectWithTag("Player2").transform.position;
+            Vector3 playerPosition = gameManager.controllingObject.transform.position;
             float distanceToPlayer = Vector3.Distance(transform.position, playerPosition);
 
             if (distanceToPlayer <= Mathf.Max(detectionRadiusX, detectionRadiusY))
