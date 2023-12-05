@@ -122,7 +122,7 @@ Variable indicating whether the enemy is currently frozen.
 
 Variable noting the time at which the enemy was frozen.
 
-**public GameManager gameManager:**
+ **public GameManager gameManager:**
 
 Variable referencing the GameManager script
 
@@ -329,7 +329,7 @@ public class EnemyPatrol : MonoBehaviour
     private bool isFrozen = false;
     private float timeFrozen;
 
-public GameManager gameManager;
+    public GameManager gameManager;
 
     private void Start()
     {
