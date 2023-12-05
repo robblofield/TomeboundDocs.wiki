@@ -103,13 +103,30 @@ A coroutine to handle the rotation of the target object.
 ```
 
 ### TurnObject() Initializing Variables
+```C#
+        float elapsedTime = 0;
+        Vector3 targetDirection = new Vector3(direction.x - transform.position.x, 0, direction.z - transform.position.z);
+```
 * It resets elapsedTime variable to 0.
 * It gets targetDirection by subtracting x and z axis of the direction parameter with its own position.
 
 ### TurnObject() Use custom duration or default hoverDuration
+```C#
+        if(duration < 0){
+            duration = Mathf.Abs(hoverDuration);
+        }
+```
 The parameter duration is originally set to -1 so that this coroutine can either be called with default hoverDuration (Absolute value) or custom duration if necessary.
 
 ### TurnObject() Execute transition via Quaternion.Slerp()
+```C#
+        while (elapsedTime < duration)
+        {
+            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(targetDirection), (elapsedTime / duration));
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+```
 A while loop runs for the set duration (a float determining how long the transition from origPos to targetPos should take).
 
 The object rotate between its rotation and targetDirection over the "elapsedTime" divided by "duration" in order to set the transition value to a percentage of completion, thanks to the Quaternion.Slerp().
@@ -117,6 +134,10 @@ The object rotate between its rotation and targetDirection over the "elapsedTime
 During the while loop, elapsedTime increases.
 
 ### TurnObject() Failsafe - rotate to target direction
+```C#
+            transform.rotation = Quaternion.LookRotation(targetDirection)
+    }
+```
 If for any reason the while loop has ended but the object has not reached its intended angle, a failsafe system to rotate the object to targetDirection instantly.
 
 
@@ -206,7 +227,7 @@ A coroutine to handle the movement of the target object. A breakdown of this cod
     }
 ```
 ### MoveObject() Initializing Variables
-C#```
+```C#
    if(!isMoving){
             isMoving = true;
             float elapsedTime = 0;
@@ -219,7 +240,7 @@ The codeblock is mostly contained within an "if(!isMoving)" statement to ensure 
 * targetPos takes the "direction" parameter fed into the coroutine and adds it to the origPos
 
 ### MoveObject() Use hoverDuration or custom duration
-C#```
+```C#
             if(duration < 0){
                 duration = hoverDuration;
             }
@@ -319,7 +340,7 @@ During the while loop, elapsedTime increases.
 If for any reason the while loop has ended but objects have not reached their intended location, a failsafe system to teleport all the objects to their targetPos and set their final rotation is executed.
 
 ### MoveObject() Clear origPoses and targetPoses
-C#```
+```C#
             }
             origPoses.Clear();
             targetPoses.Clear();
