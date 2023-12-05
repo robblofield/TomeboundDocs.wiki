@@ -60,7 +60,8 @@ private bool blockingObjectActiveState = false;
 public float freezeDuration = 5f;
 private bool isFrozen = false;
 private float timeFrozen;
- 
+
+public GameManager gameManager; 
 ```
  **public Transform startPoint:**
 
