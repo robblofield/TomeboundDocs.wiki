@@ -116,8 +116,8 @@ The object rotate between its rotation and targetDirection over the "elapsedTime
 
 During the while loop, elapsedTime increases.
 
-### TurnObject() Failsafe - teleport to target
-If for any reason the while loop has ended but the object has not reached its intended angle, a failsafe system to rotate the object to targetPos instantly.
+### TurnObject() Failsafe - rotate to target direction
+If for any reason the while loop has ended but the object has not reached its intended angle, a failsafe system to rotate the object to targetDirection instantly.
 
 
 *N.B - This coroutine is called outside of this script.*
