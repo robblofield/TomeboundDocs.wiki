@@ -13,6 +13,7 @@
 * Full Code Reference
 
 ##Breakdown of code
+
 ##Variables
 ```C#
     public float rayLength = 1.25f;
