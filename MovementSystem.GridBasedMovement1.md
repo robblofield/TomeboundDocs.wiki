@@ -1,33 +1,43 @@
 # MovementSystem.GridBasedMovement1
 ###### Author: Youngju Yun
-###### Last Updated: 06/11/2023
+###### Last Updated: 05/12/2023
 ## Overview
-*This script controls the X/Z movement and Y rotation of characters, objects and enemies that require grid-based movement. It forms part of the "MovementSystem".*
+*This script stores movement-related variables and controls the X/Z movement and Y rotation of characters, objects and enemies that require grid-based movement. It forms part of the "MovementSystem".*
 
 ## Dependencies
 * Tome.cs
 * GameManager.cs
+* CollisionChecker.cs
 
 ## Contents
 * Breakdown of code
   * Variables
   * Awake()
   * TurnObject()
+  * MoveObject()
 * Full Code Reference
 
 ## Breakdown of Code
 ## Variables
 ```C#
-    private Vector3 origPos, targetPos;
+    private List<Vector3> origPoses = new List<Vector3>();
+    private List<Vector3> targetPoses = new List<Vector3>();
     public float hoverDuration = 0.25f;
     public float rayLength = 1.25f;
     public bool isMoving = false;
+    public bool xLocked;
+    public bool yLocked;
+    public bool movementLocked = true;
     public bool lockRotation = false;
-    public bool ignoreCollider = false;
     private GameManager gameManager;
+    public List<Transform> allTransforms = new List<Transform>();
+    public CollisionChecker collision;
 ```
-**Vector3 origPos/targetPos:**
-origPos is the position of the target object before it moves, targetPos is the location that the target object will travel to.
+**List<Vector3> origPosses:**
+origPos is a list of the positions of the target object and other objects in sync before they move.
+
+**List<Vector3> targetPoses:**
+targetPos is the location that the target object and other objects in sync will travel to.
 
 **float hoverDuration:**
 This is the transit time taken for the target object to move from their origPos to targetPos. A value of 0.25f means that the object will take 0.25 seconds to travel between the positions.
@@ -38,6 +48,12 @@ This is the length of the ray that is cast during Physics.Raycast() to determine
 **bool isMoving:**
 A boolean that is set true at the beginning of the MoveObject() coroutine to override the player input and other automated functions during the transit time.
 
+**bool xLocked:**
+A boolean that locks the horizontal movement of the player character. Set true if the character was named "Wizard Y".
+
+**bool yLocked:**
+A boolean that locks the vertical movement of the player character. Set true if the character was named "Wizard X".
+
 **bool lockRotation:**
 A boolean set during the MoveObject() coroutine.
 
@@ -45,7 +61,13 @@ A boolean set during the MoveObject() coroutine.
 A boolean that allows an object to clip through the walls. Can be used for debugging or for enemies that need to pass through objects.
 
 **GameManager gameManager:**
-A standard reference to the GameManager.cs - not used in current build.
+A standard reference to the GameManager.cs
+
+**List<Transform> allTransforms:**
+A list of every transform that moves simultaneously when MoveObject() coroutine has started.
+
+**public CollisionChecker collision:**
+A standard reference to the CollisionChecker.cs
 
 
 ## Awake()
@@ -53,32 +75,50 @@ A standard reference to the GameManager.cs - not used in current build.
     void Awake()
     {
         gameManager = GameObject.FindObjectOfType<GameManager>().GetComponent<GameManager>();
+        allTransforms.Add(transform);
     }
 ```
-Finds the gameManager from the active scene and stores a reference to it. Not currently used in this build.
+Finds the gameManager from the active scene and stores a reference to it. Then adds its own transform to the allTransforms.
 
 ## TurnObject()
 
 ```C#
-public IEnumerator TurnObject(Vector3 direction)
+    public IEnumerator TurnObject(Vector3 direction, float duration = -1)
     {
         float elapsedTime = 0;
         Vector3 targetDirection = new Vector3(direction.x - transform.position.x, 0, direction.z - transform.position.z);
-        while (elapsedTime < hoverDuration)
+        if(duration < 0){
+            duration = hoverDuration;
+        }
+        while (elapsedTime < duration)
         {
-            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(targetDirection), (elapsedTime / hoverDuration));
+            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(targetDirection), (elapsedTime / duration));
             elapsedTime += Time.deltaTime;
             yield return null;
         }
-        transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(targetDirection), (elapsedTime / hoverDuration));
+        transform.rotation = Quaternion.LookRotation(targetDirection)
     }
-```
-```C#
-// Youngju i do not understand this, you need to write this one.
 ```
 
 A coroutine to handle the rotation of the target object.
-A new Vector3 is created to set a "targetDirection". It takes in the parameter parsed when "TurnObject()" is called.
+
+### MoveObject() Initializing Variables
+*It resets elapsedTime variable to 0
+*It gets targetDirection by subtracting x and z axis of the direction parameter with its own position.
+
+### MoveObject() Use custom duration or default hoverDuration
+The parameter duration is originally set to -1 so that this coroutine can either be called with default hoverDuration or custom duration if necessary.
+
+### MoveObject() Execute transition via Quaternion.Slerp()
+A while loop runs for the set duration (a float determining how long the transition from origPos to targetPos should take).
+
+The object rotate between its rotation and targetDirection over the "elapsedTime" divided by "duration" in order to set the transition value to a percentage of completion, thanks to the Quaternion.Slerp().
+
+During the while loop, elapsedTime increases.
+
+### MoveObject() Failsafe - teleport to target
+If for any reason the while loop has ended but the object has not reached its intended angle, a failsafe system to rotate the object to targetPos instantly.
+
 
 *N.B - This coroutine is called outside of this script.*
 
@@ -205,75 +245,127 @@ using UnityEngine;
 public class GridBasedMovement1 : MonoBehaviour
 {
     //This script handles basic grid based movement ONLY. No other actions go here.
-    private Vector3 origPos, targetPos;
+    //This script requires CollisionChecker.cs to funtion properly.
+    private List<Vector3> origPoses = new List<Vector3>();
+    private List<Vector3> targetPoses = new List<Vector3>();
+
     public float hoverDuration = 0.25f;
     public float rayLength = 1.25f;
     public bool isMoving = false;
+    public bool xLocked;
+    public bool yLocked;
+    public bool movementLocked = true;
     public bool lockRotation = false;
-    public bool ignoreCollider = false;
     private GameManager gameManager;
+
+    //Variable for all transforms in sync
+    public List<Transform> allTransforms = new List<Transform>();
+
+    //Reference for Collision Checker
+    public CollisionChecker collision;
+
 
     //Finds GameManager from the scene and gets component from the start of the game
     void Awake()
     {
         gameManager = GameObject.FindObjectOfType<GameManager>().GetComponent<GameManager>();
+        allTransforms.Add(transform);
     }
 
     //Turns Object at set direction
-    public IEnumerator TurnObject(Vector3 direction)
+    public IEnumerator TurnObject(Vector3 direction, float duration = -1)
     {
         float elapsedTime = 0;
         Vector3 targetDirection = new Vector3(direction.x - transform.position.x, 0, direction.z - transform.position.z);
-        while (elapsedTime < hoverDuration)
+        if(duration < 0){
+            duration = hoverDuration;
+        }
+        while (elapsedTime < duration)
         {
-            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(targetDirection), (elapsedTime / hoverDuration));
+            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(targetDirection), (elapsedTime / duration));
             elapsedTime += Time.deltaTime;
             yield return null;
         }
-        transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(targetDirection), (elapsedTime / hoverDuration));
+        transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(targetDirection), (elapsedTime / duration));
     }
 
     //Moves Object at set direction
-    private IEnumerator MoveObject(Vector3 direction)
+    public IEnumerator MoveObject(Vector3 direction, float duration = -1)
     {
         if(!isMoving){
-            isMoving = false;
+            isMoving = true;
             float elapsedTime = 0;
-            origPos = transform.position;
-            targetPos = origPos + direction;
-
-            //Running Raycast to check whether any colliders are in the way
-            if (!Physics.Raycast(transform.position, direction, rayLength) || ignoreCollider)
-            {
-                isMoving = true;
+            int obstructedNum = 0;
+            if(duration < 0){
+                duration = hoverDuration;
             }
-// MoveDirection() Execute transition via Vector3.Lerp and Quaternion.Slerp
+            Debug.Log(duration);
+            for(int i = 0; i < allTransforms.Count; i++){
+                //Collects all original/target positions from all the transforms in sync
+                origPoses.Add(allTransforms[i].position);
+                targetPoses.Add(origPoses[i] + direction);
+                
+                //Running Raycast to check whether any colliders are in the way
+                if(collision.CheckCollidingObject(allTransforms[i], direction, null))
+                {
+                    obstructedNum++;
+                    for(int n = 0; n < allTransforms.Count; n++){
+                        if(collision.collidingObject.transform == allTransforms[n]){
+                            isMoving = true;
+                            obstructedNum--;
+                        }
+                    }
+                }
+            }
+            if(obstructedNum > 0){
+                isMoving = false;
+            }
+            Debug.Log(isMoving);
+            Debug.Log(allTransforms);
             if (isMoving)
             {
-                while (elapsedTime < hoverDuration)
+                while (elapsedTime < duration)
                 {
-                    transform.position = Vector3.Lerp(origPos, targetPos, (elapsedTime / hoverDuration));
-                    if (!lockRotation)
-                    {
-                        transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(direction), (elapsedTime / hoverDuration));
+                    for (int i = 0; i < allTransforms.Count; i++){
+                        if(targetPoses[i].x + targetPoses[i].z == origPoses[i].x + origPoses[i].z){
+                            origPoses[i] = new Vector3(allTransforms[i].position.x, origPoses[i].y, allTransforms[i].position.z);
+                            targetPoses[i] = new Vector3(allTransforms[i].position.x, targetPoses[i].y, allTransforms[i].position.z);
+                        }
+                        if(targetPoses[i].y == origPoses[i].y){
+                            origPoses[i] = new Vector3(origPoses[i].x, allTransforms[i].position.y, origPoses[i].z);
+                            targetPoses[i] = new Vector3(targetPoses[i].x, allTransforms[i].position.y, targetPoses[i].z);
+                        }
+                        allTransforms[i].position = Vector3.Lerp(origPoses[i], targetPoses[i], (elapsedTime / duration));
+                        if (!lockRotation && allTransforms.Count <= 1)
+                        {
+                            allTransforms[i].rotation = Quaternion.Slerp(allTransforms[i].rotation, Quaternion.LookRotation(direction), (elapsedTime / duration));
+                        }
+                        
+                        
+                        
                     }
-
                     elapsedTime += Time.deltaTime;
                     yield return null;
                 }
-// MoveObject() Failsafe - teleport to target
-                transform.position = targetPos;
-
-                if (!lockRotation)
-                {
-                    transform.rotation = Quaternion.LookRotation(direction);
+                
+                for (int i = 0; i < allTransforms.Count; i++){
+                    allTransforms[i].position = targetPoses[i];
+                    if (!lockRotation && allTransforms.Count <= 1)
+                    {
+                        allTransforms[i].rotation = Quaternion.LookRotation(direction);
+                    }
+                    
                 }
             }
+            origPoses.Clear();
+            targetPoses.Clear();
         }
-// MoveObject() End Coroutine       
+        
         isMoving = false;
+        // Debug.Log("Movement Completed");
         yield return null;
     }
 }
+
 
 ```
