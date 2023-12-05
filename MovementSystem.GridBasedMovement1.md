@@ -82,6 +82,7 @@ Finds the gameManager from the active scene and stores a reference to it. Then a
 
 ## TurnObject()
 A coroutine to handle the rotation of the target object.
+
 *N.B - This coroutine is called outside of this script.*
 
 ```C#
