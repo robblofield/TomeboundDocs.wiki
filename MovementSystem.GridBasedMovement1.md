@@ -102,21 +102,21 @@ Finds the gameManager from the active scene and stores a reference to it. Then a
 
 A coroutine to handle the rotation of the target object.
 
-### MoveObject() Initializing Variables
+### TurnObject() Initializing Variables
 *It resets elapsedTime variable to 0
 *It gets targetDirection by subtracting x and z axis of the direction parameter with its own position.
 
-### MoveObject() Use custom duration or default hoverDuration
+### TurnObject() Use custom duration or default hoverDuration
 The parameter duration is originally set to -1 so that this coroutine can either be called with default hoverDuration or custom duration if necessary.
 
-### MoveObject() Execute transition via Quaternion.Slerp()
+### TurnObject() Execute transition via Quaternion.Slerp()
 A while loop runs for the set duration (a float determining how long the transition from origPos to targetPos should take).
 
 The object rotate between its rotation and targetDirection over the "elapsedTime" divided by "duration" in order to set the transition value to a percentage of completion, thanks to the Quaternion.Slerp().
 
 During the while loop, elapsedTime increases.
 
-### MoveObject() Failsafe - teleport to target
+### TurnObject() Failsafe - teleport to target
 If for any reason the while loop has ended but the object has not reached its intended angle, a failsafe system to rotate the object to targetPos instantly.
 
 
