@@ -85,6 +85,8 @@ This method is executed once when the script starts. It checks if both player Ga
     if (isFollowing)
     {
         Vector3 movementDirection = playerTransform.position - previousPlayerPosition;
+        
+        movementDirection.z = -movementDirection.z;
 
         Vector3 targetPosition = transform.position + movementDirection;
         transform.position = Vector3.MoveTowards(transform.position, targetPosition, Time.deltaTime * movementSpeed);
@@ -104,7 +106,7 @@ This method is executed once when the script starts. It checks if both player Ga
 
 ```
 
-This method is executed every frame. It starts by checking if isFollowing is true, if so it then calculates the movement direction based on the change in the player's position. It then mimics the player's movement by updating the enemy's position using Vector3.MoveTowards and updates previousPlayerPosition for the next frame. Following this it checks if either player is currently moving (isMoving is part of the gridBasedMovement script) - If playerObject1 is moving, it updates playerTransform to target playerObject1. If playerObject2 is moving, it updates playerTransform to target playerObject2.
+This method is executed every frame. It starts by checking if isFollowing is true, if so it then calculates the movement direction based on the change in the player's position. The method also inverts the movement on the z-axis allowing the enemy to move closer to you as you move through the map. It then mimics the player's movement by updating the enemy's position using Vector3.MoveTowards and updates previousPlayerPosition for the next frame. Following this it checks if either player is currently moving (isMoving is part of the gridBasedMovement script) - If playerObject1 is moving, it updates playerTransform to target playerObject1. If playerObject2 is moving, it updates playerTransform to target playerObject2.
 
 ## Future Expansion
 N/A
@@ -142,6 +144,8 @@ public class MimicEnemy : MonoBehaviour
         if (isFollowing)
         {
             Vector3 movementDirection = playerTransform.position - previousPlayerPosition;
+
+            movementDirection.z = -movementDirection.z;
 
             Vector3 targetPosition = transform.position + movementDirection;
             transform.position = Vector3.MoveTowards(transform.position, targetPosition, Time.deltaTime * movementSpeed);
