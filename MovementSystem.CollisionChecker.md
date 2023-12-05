@@ -69,7 +69,8 @@ This is a public boolean method that spawns raycast from the target object to a 
     }
 ```
 
-###CheckCollidingObject() Raycasthit
+### CheckCollidingObject() Raycasthit
+
 ```C#
         RaycastHit hit = new RaycastHit();
         Debug.DrawRay(trans.position, direction * rayLength, Color.green);
@@ -77,7 +78,8 @@ This is a public boolean method that spawns raycast from the target object to a 
 *RaycastHit is a structure used to get information back from a raycast.
 *Also it draws a green raycast line that is only visible in the Unity editor menu.
 
-###CheckCollidingObject() Physics.Raycast
+### CheckCollidingObject() Physics.Raycast
+
 ```C#
         if (Physics.Raycast(trans.position, direction, out hit, rayLength))
 	{
@@ -98,7 +100,8 @@ If it collides with any objects, the Debug line color is changed to red.
 
 If the parameter grabObjName is not null, the grabbingObject is set as an object of the RaycastHit.
 
-###CheckCollidingObject()Ignore variables
+### CheckCollidingObject() Ignore variables
+
 ```C#
             }else{
                 if(ignorePlayer){
@@ -113,7 +116,8 @@ If the boolean ignorePlayer is set true and the tag of the RaycastHit object is 
 
 Or if the boolean ignoreCollider is set true, the method also returns false.
 
-###CheckCollidingObject() End method
+### CheckCollidingObject() End method
+
 ```C#
             return false;
         
