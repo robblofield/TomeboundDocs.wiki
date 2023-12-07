@@ -107,11 +107,12 @@ The update function is checking if the object has been both triggered and is sta
 
 #### `StartDissolve()`
 ```
-public void StartDissolve(float dissolveSpeed)
+  public void StartDissolve(float dissolveSpeed)
     {
         isDissolving = true;
         isTriggered = true;
         this.dissolveSpeed = dissolveSpeed;
+    }
 ```
 This function/method is what changes the two boolean states to be true in order to start the dissolve of the object, along with setting the dissolve speed to a set value which can be edited in the variables at the top of the script.
 
