@@ -24,7 +24,7 @@ A basic health system that is linked to the UI which displays five hearts and th
     - Sprite emptyHeart
   - Update()
   - TakeDamage()
-  - Heal()# 
+  - Heal() 
 * Future Expansion
 * Full Code Reference
 
