@@ -22,6 +22,7 @@ A basic health system that is linked to the UI which displays five hearts and th
     - Image[] hearts
     - Sprite fullHeart
     - Sprite emptyHeart
+  - Start()
   - Update()
   - TakeDamage()
   - Heal() 
@@ -75,8 +76,17 @@ private bool isDead;
 
 **isDead:** When the current health value reaches 0, it will set this boolean to true and trigger the game over screen.
 
+### `Start()`
+```
+// Start is called before the first frame update
+    public void Start()
+    {
+        currentHealth = maxHealth;
+    }
+```
+This makes the current health value be equal to the max health value at the start of the game's run time.
 
-### Update()
+### `Update()`
 ```
 void Update()
     {
@@ -132,7 +142,7 @@ If a player loses health and the current health value is lowered by one, the upd
 ```
 The function is for the player to 'take damage', which is lowering the current health integer by one with each interaction with the object's trigger. [The interaction/trigger detection is in a different script, 'Enemy.cs']
 
-### Heal()
+### `Heal()`
 ```
 public void Heal(int amount)
     {
