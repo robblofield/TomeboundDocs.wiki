@@ -127,10 +127,10 @@ public void StopDissolve(float dissolveSpeed)
 ```
 This function performs the opposite of the function above, and will prevent the shader from overlapping and repeating a dissolve on an already disabled & dissolved object.
 
-* Future Expansion
+## Future Expansion
 In future, the shader's dissolve speed will be made quicker to match the requirements and demands set by the lead of the project. Along with more refinement of the code to make it a clearer viewing and also to prevent any sort of possible issues when interacting with other scripts.
 
-* Full Code Reference
+## Full Code Reference
 ```
 using System;
 using System.Collections;
