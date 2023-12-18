@@ -1,6 +1,6 @@
 # Systems.loot
 > 
-Author: Xander Neale
+Author: Ash Neale
 
 Updated: 18/12/2023
 
