@@ -6,7 +6,7 @@ Updated: 18/12/2023
 
 ## Overview
 
-This is a script that manages Loot, creating the gems spawned from broken objects
+This is a script that manages Loot and creating the gems spawned from broken objects
 
 ## Dependencies
 
