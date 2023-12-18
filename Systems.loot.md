@@ -19,6 +19,7 @@ None
    * Using variables
    * Variables
    * Class Declaration
+   * The if statements that check CurrentJem 
 * Future Expansion
 * Full code reference
 
@@ -54,9 +55,9 @@ This variable can be assigned to a trigger to Decreased CurrentJem by 1.
 ## Class Declaration
 `public class Money : MonoBehaviour`
 
-The Jem Class contains the variables MaxJem,CurrentJem,GetJem and LoseJem and a if statement that checks CurrentJem.
+The Jem Class contains the variables MaxJem,CurrentJem,GetJem and LoseJem and a if statements that check CurrentJem.
 
-## The if statements that checks CurrentJem
+## The if statements that check CurrentJem
 
 `void Update()
 {
