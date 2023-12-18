@@ -6,7 +6,7 @@ Updated: 18/12/2023
 
 ## Overview
 
-This is a script that manages Loot (Gem Value,Denominations, ???)
+This is a script that manages Loot, creating the gems spawned from broken objects
 
 ## Dependencies
 
@@ -15,10 +15,34 @@ None
 ## Contents 
 
 * Use case
-* Code breakdown
+* Breakdown of code
+   * Using variables
+   * Class Declaration
    * text
 * Future Expansion
-* Full code refrence
+* Full code reference
+
+## Use Case
+
+This Script will be used in Shops and when objects are destroyed and keeping the value between values
+
+## Breakdown of code
+
+## Using variables
+
+## Variables
+
+## Class Declaration
+
+## Future expansion
+
+* Intergration with shops
+
+* Script managing items, cosmetics and compendium items on top of Gems
+
+
+
+
 
 
 
