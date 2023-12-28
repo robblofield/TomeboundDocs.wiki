@@ -2,7 +2,7 @@
 ###### Author: Shahrzad Beevis
 ###### Last Updated: 04/12/2023
 ## Overview
-* A script that controls a 'mimic enemy', making the GameObject it is attached to mimic the players movements based on movement direction.
+* A script that controls a 'mimic enemy', making the GameObject it is attached to mimic and mirror the players movements based on movement direction.
 
 ## Dependencies
 N/A
