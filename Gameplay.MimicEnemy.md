@@ -67,7 +67,7 @@ Declares a public float variable movementSpeed and initializes it to 5f. This va
 {
     if (playerObject1 == null || playerObject2 == null)
     {
-        Debug.LogError("Player GameObjects not assigned to EnemyController script");
+        Debug.LogError("Player GameObjects not assigned to MimicEnemy script");
         return;
     }
 
