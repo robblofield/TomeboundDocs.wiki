@@ -131,7 +131,7 @@ public class MimicEnemy : MonoBehaviour
     {
         if (playerObject1 == null || playerObject2 == null)
         {
-            Debug.LogError("Player GameObjects not assigned to EnemyController script");
+            Debug.LogError("Player GameObjects not assigned to MimicEnemy script");
             return;
         }
 
