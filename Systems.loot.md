@@ -2,7 +2,7 @@
 > 
 Author: Ash Neale
 
-Updated: 18/12/2023
+Updated: 29/12/2023
 
 ## Overview
 
@@ -81,6 +81,50 @@ These statements keeps CurrentJem above 0 and below MaxJem to prevent future pos
 * Script to also include items, cosmetics and compendium items
 
 ## Full code reference
+
+`using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Jem : MonoBehaviour
+{
+    public int MaxJem = 10;
+    public int CurrentJem;
+    int BoxJem = 0;
+   
+
+
+    void Start()
+    {
+        CurrentJem = PlayerPrefs.GetInt("amount");
+    }
+
+    // Checking player Jem
+    void Update()
+    {
+        if (CurrentJem <= 0)
+        {
+            CurrentJem = 0;
+          
+        }
+        if (CurrentJem >= MaxJem)
+        {
+            CurrentJem = MaxJem;
+        }
+    }
+
+    // Health increase and decrease functions
+    public void GetJem()
+    {
+        CurrentJem++;
+        PlayerPrefs.SetInt("amount", CurrentJem);
+    }
+
+    public void LoseJem()
+    {
+        CurrentJem--;
+        PlayerPrefs.SetInt("amount", CurrentJem);
+    }`
 
 
 
