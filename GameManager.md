@@ -142,7 +142,7 @@ Afterwards, Every indicator is deactivated, except for the indicators for wizX.
 
 Finally, the error message is blanked out.
 
-##Update()
+## Update()
 
 ```C#
    if(Input.GetKeyDown(KeyCode.F1)){
@@ -403,7 +403,7 @@ When the character is swapped, the visible indicator is also swapped.
 
 If the wizard was holding the Tome, the indicator for the Tome is also shown.
 
-##SetErrorMessage()
+## SetErrorMessage()
 
 Generates Error Message using the string parameter sentence for 3 seconds.
 ```C#
@@ -415,7 +415,7 @@ Generates Error Message using the string parameter sentence for 3 seconds.
     }
 ```
 
-##autoDisable()
+## autoDisable()
 
 A subroutine that deactivates errorMessage gameObject automatically at a specified time equal to the float parameter duration.
 ```C#
@@ -427,7 +427,7 @@ A subroutine that deactivates errorMessage gameObject automatically at a specifi
     }
 ```
 
-##CheckForControllers()
+## CheckForControllers()
 
 A subroutine to look for any gamepad or foreign input devices for every second.
 ```C#
