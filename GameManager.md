@@ -106,12 +106,14 @@ They are references to the GameObject which indicates that the player can only m
 **GameObject indicatorOMNI:**
 They are references to the GameObject which indicates that the player can move the character in any direction. 
 
+
 ##Awake()
 
 From the first frame of the game, it starts Coroutine CheckForControllers() to look for any gamepads connected.
 ```C#
    StartCoroutine(CheckForControllers());
 ```
+
 
 ##Start()
 
