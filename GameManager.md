@@ -1,6 +1,6 @@
 # GameManager
 ###### Author: Youngju Yun
-###### Last Updated: 05/12/2023
+###### Last Updated: 01/01/2024
 ## Overview
 *This script holds data and several methods of generating debug messages, management of input devices, and general settings of the game.*
 
