@@ -34,7 +34,7 @@ This stores the reference of the last GameObject that collided with its raycast.
 This stores the reference of the GameObject that the target object is grabbing now.
 
 **public bool ignoreCollider**
-This boolean decides whether the target object can phase through any collider or not.
+This boolean decides whether or not the target object can phase through any collider.
 
 **public bool ignoreCollider**
 This boolean decides whether the target object can phase through any collider with the tag "Player".
@@ -43,33 +43,37 @@ This boolean decides whether the target object can phase through any collider wi
 This boolean decides whether the target object can phase through any collider with the tag "Movable" and "Block".
 
 ## public bool CheckCollidingObject()
-This is a public boolean method that spawns raycast from the target object to a specific direction and gets a reference of a collided object if it has collided.
+This is a public boolean method that spawns raycast from the target object to a specific direction and gets a reference of a collided object if it has collided. Now it can also look for the GameObject with a specific Name and Tag as the grabbingObject.
 
 *N.B - This method is called outside of this script.*
 ```C#
-    public bool CheckCollidingObject(Transform trans, Vector3 direction, string grabObjName){
+    public bool CheckCollidingObject(Transform trans, Vector3 direction, string grabObjName = null, string grabObjTag = null){
         RaycastHit hit = new RaycastHit();
-        Debug.DrawRay(trans.position, direction * rayLength, Color.green);
+	Debug.DrawRay(trans.position, direction * rayLength, Color.green);
 	if (Physics.Raycast(trans.position, direction, out hit, rayLength))
 	{
 	    Debug.DrawRay(trans.position, direction * rayLength, Color.red);
             collidingObject = hit.collider.gameObject;
-            if(grabObjName != null){
-                if(hit.collider.gameObject.name == grabObjName){
+            Debug.Log(hit.collider.gameObject);
+            if(grabObjName != null || grabObjTag != null){
+                if(hit.collider.gameObject.name == grabObjName || hit.collider.gameObject.tag == grabObjTag){
                     grabbingObject = hit.collider.gameObject;
                     return true;
                 }
             }else{
+                if(ignoreCollider){
+                    return false;
+                }
                 if(ignorePlayer){
                     if(hit.collider.tag == "Player") return false;
-                }else if(ignoreCollider){
-                    return false;
+                }
+                if (ignoreMovable){
+                    if(hit.collider.tag == "Movable" || hit.collider.tag == "Block") return false;
                 }
                 return true;
             }
-	}
+		}
         return false;
-        
     }
 ```
 
@@ -89,36 +93,43 @@ This is a public boolean method that spawns raycast from the target object to a 
 	{
 	    Debug.DrawRay(trans.position, direction * rayLength, Color.red);
             collidingObject = hit.collider.gameObject;
-            if(grabObjName != null){
-                if(hit.collider.gameObject.name == grabObjName){
+            Debug.Log(hit.collider.gameObject);
+            if(grabObjName != null || grabObjTag != null){
+                if(hit.collider.gameObject.name == grabObjName || hit.collider.gameObject.tag == grabObjTag){
                     grabbingObject = hit.collider.gameObject;
                     return true;
                 }
-            }
 ```
 This block code is covered within the if statement to ensure that the raycast has collided with any objects with a collider.
 
+If it collides with any objects, the Debug line color becomes red.
+
 Then the collidingObject is set as an object of the RaycastHit.
 
-If it collides with any objects, the Debug line color is changed to red.
-
-If the parameter grabObjName is not null, the grabbingObject is set as an object of the RaycastHit.
+If the parameter grabObjName or grabObjTag is not null and if the RaycastHit object's name is equal to the grabObjName or its tag is equal to the grabObjTag, the grabbingObject is set as an object of the RaycastHit.
 
 ### CheckCollidingObject() Ignore variables
 
 ```C#
             }else{
+                if(ignoreCollider){
+                    return false;
+                }
                 if(ignorePlayer){
                     if(hit.collider.tag == "Player") return false;
-                }else if(ignoreCollider){
-                    return false;
+                }
+                if (ignoreMovable){
+                    if(hit.collider.tag == "Movable" || hit.collider.tag == "Block") return false;
                 }
                 return true;
             }
 ```
-If the boolean ignorePlayer is set true and the tag of the RaycastHit object is "Player", the method returns false. 
+If the boolean ignoreCollider is set to true, the method returns false.
 
-Or if the boolean ignoreCollider is set true, the method also returns false.
+Other than that, if the boolean ignorePlayer is set to true and the tag of the RaycastHit object is "Player", the method also returns false. 
+
+Furthermore, the method returns false if ignoreMovable is true and the tag of it is "Movavle" or "Block".
+
 
 ### CheckCollidingObject() End method
 
@@ -127,7 +138,7 @@ Or if the boolean ignoreCollider is set true, the method also returns false.
         
     }
 ```
-It returns false if the method hasn't abrupted yet because the method needs to return a boolean value in the last.
+It returns false if the method hasn't abrupted yet because it needs to return a boolean value in the last.
 
 
 ## Full Code Reference
