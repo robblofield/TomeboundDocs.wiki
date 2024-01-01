@@ -148,7 +148,7 @@ If for any reason the while loop has ended but the object has not reached its in
 
 
 
-## MoveObject()
+### MoveObject()
 
 A coroutine to handle the movement of the target object. A breakdown of this codeblock is shown after the full version below.
 
