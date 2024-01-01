@@ -1,6 +1,6 @@
 # Action.CollisionChecker
 ###### Author: Youngju Yun
-###### Last Updated: 05/12/2023
+###### Last Updated: 01/01/2024
 ## Overview
 *This script contains its collision-related variables, controls the raycast to check collision with any or specific object, and gets data on the collided objects. It forms part of the "MovementSystem".*
 
@@ -21,6 +21,7 @@
     public GameObject grabbingObject;
     public bool ignoreCollider = false;
     public bool ignorePlayer = false;
+    public bool ignoreMovable = false;
 ```
 
 **public float rayLength:**
@@ -37,6 +38,9 @@ This boolean decides whether the target object can phase through any collider or
 
 **public bool ignoreCollider**
 This boolean decides whether the target object can phase through any collider with the tag "Player".
+
+**public bool ignoreMovable**
+This boolean decides whether the target object can phase through any collider with the tag "Movable" and "Block".
 
 ## public bool CheckCollidingObject()
 This is a public boolean method that spawns raycast from the target object to a specific direction and gets a reference of a collided object if it has collided.
@@ -139,30 +143,35 @@ public class CollisionChecker : MonoBehaviour
     public GameObject grabbingObject;
     public bool ignoreCollider = false;
     public bool ignorePlayer = false;
+    public bool ignoreMovable = false;
     
-    public bool CheckCollidingObject(Transform trans, Vector3 direction, string grabObjName){
+    public bool CheckCollidingObject(Transform trans, Vector3 direction, string grabObjName = null, string grabObjTag = null){
         RaycastHit hit = new RaycastHit();
-        Debug.DrawRay(trans.position, direction * rayLength, Color.green);
-	if (Physics.Raycast(trans.position, direction, out hit, rayLength))
-	{
-	    Debug.DrawRay(trans.position, direction * rayLength, Color.red);
+		Debug.DrawRay(trans.position, direction * rayLength, Color.green);
+		if (Physics.Raycast(trans.position, direction, out hit, rayLength))
+		{
+			Debug.DrawRay(trans.position, direction * rayLength, Color.red);
             collidingObject = hit.collider.gameObject;
-            if(grabObjName != null){
-                if(hit.collider.gameObject.name == grabObjName){
+            Debug.Log(hit.collider.gameObject);
+            if(grabObjName != null || grabObjTag != null){
+                if(hit.collider.gameObject.name == grabObjName || hit.collider.gameObject.tag == grabObjTag){
                     grabbingObject = hit.collider.gameObject;
                     return true;
                 }
             }else{
+                if(ignoreCollider){
+                    return false;
+                }
                 if(ignorePlayer){
                     if(hit.collider.tag == "Player") return false;
-                }else if(ignoreCollider){
-                    return false;
+                }
+                if (ignoreMovable){
+                    if(hit.collider.tag == "Movable" || hit.collider.tag == "Block") return false;
                 }
                 return true;
             }
-	}
+		}
         return false;
-        
     }
 }
 ```
