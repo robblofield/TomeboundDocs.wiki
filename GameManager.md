@@ -107,7 +107,7 @@ They are references to the GameObject which indicates that the player can only m
 They are references to the GameObject which indicates that the player can move the character in any direction. 
 
 
-##Awake()
+## Awake()
 
 From the first frame of the game, it starts Coroutine CheckForControllers() to look for any gamepads connected.
 ```C#
@@ -115,7 +115,7 @@ From the first frame of the game, it starts Coroutine CheckForControllers() to l
 ```
 
 
-##Start()
+## Start()
 
 ```C#
     void Start()
