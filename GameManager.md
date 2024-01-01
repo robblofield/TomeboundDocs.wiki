@@ -107,12 +107,14 @@ They are references to the GameObject which indicates that the player can only m
 They are references to the GameObject which indicates that the player can move the character in any direction. 
 
 ##Awake()
+
 From the first frame of the game, it starts Coroutine CheckForControllers() to look for any gamepads connected.
 ```C#
    StartCoroutine(CheckForControllers());
 ```
 
 ##Start()
+
 ```C#
     void Start()
     {
@@ -139,6 +141,7 @@ Afterwards, Every indicator is deactivated, except for the indicators for wizX.
 Finally, the error message is blanked out.
 
 ##Update()
+
 ```C#
    if(Input.GetKeyDown(KeyCode.F1)){
             debugMessages.transform.GetChild(currentDebugPage).gameObject.SetActive(false);
@@ -244,7 +247,9 @@ Finally, the error message is blanked out.
             }
         }
 ```
+
 ### Update() Turn Over the Page
+
 ```C#
         if(Input.GetKeyDown(KeyCode.F1)){
             debugMessages.transform.GetChild(currentDebugPage).gameObject.SetActive(false);
@@ -262,6 +267,7 @@ The page count increments by 1, and it goes back to 0 if the page count is more 
 It activates the child of debugMessages by indexing the current page count and deactivating the rest of the children.
 
 ### Update() Player Status Debug Message
+
 ```C#
         if (wizY.GetComponent<Action_Grab>().isGrabbingObject)
         {
@@ -308,6 +314,7 @@ This part of the Update() updates the status text of wizX and wizY according to 
 The status of wizX/wizY is varied into 4 types; Idle, Moving, Holding, Moving and Holding.
 
 ### Update() Set Indicator to OMNI
+
 ```C#
         if (wizX.GetComponent<Action_Grab>().isGrabbingObject && wizY.GetComponent<Action_Grab>().isGrabbingObject)
         {
@@ -346,11 +353,13 @@ It only shows the indicator of either of the wizards to clarify which one is in 
 If the Tome is held by either of the wizards, the indicator of the Tome will change to either indicatorLR or indicatorUD depending on the wizard who is holding it.
 
 ### Update() Activation of the Previous Indicator
+
 The wizards can move freely if they are not on the floor same as the Tome. If the movement of the wizard is locked, the indicator sign is set to LR/UD, but if it's not, the indicator is set to OMNI.
 
 activeInHierachy returns true if the object is active and also its parents.
 
 ## SwapPlayer()
+
 It switches the wizard in control, wizX or wizY.
 ```C#
     public void SwapPlayer()
@@ -393,6 +402,7 @@ When the character is swapped, the visible indicator is also swapped.
 If the wizard was holding the Tome, the indicator for the Tome is also shown.
 
 ##SetErrorMessage()
+
 Generates Error Message using the string parameter sentence for 3 seconds.
 ```C#
     public void SetErrorMessage(string sentence)
@@ -404,6 +414,7 @@ Generates Error Message using the string parameter sentence for 3 seconds.
 ```
 
 ##autoDisable()
+
 A subroutine that deactivates errorMessage gameObject automatically at a specified time equal to the float parameter duration.
 ```C#
     IEnumerator autoDisable(float duration)
@@ -415,6 +426,7 @@ A subroutine that deactivates errorMessage gameObject automatically at a specifi
 ```
 
 ##CheckForControllers()
+
 A subroutine to look for any gamepad or foreign input devices for every second.
 ```C#
     IEnumerator CheckForControllers(){
@@ -443,6 +455,7 @@ A subroutine to look for any gamepad or foreign input devices for every second.
 ```
 
 ### CheckForControllers() Initialization
+
 ```C#
         while (true) {
             var allGamepads = Gamepad.all;
@@ -450,6 +463,7 @@ A subroutine to look for any gamepad or foreign input devices for every second.
 It uses a while loop to look for all connected gamepads.
 
 ### CheckForControllers() Connected
+
 ```C#
             if (!connected && allGamepads.Count > 0) {
                 connected = true;
@@ -462,6 +476,7 @@ It uses a while loop to look for all connected gamepads.
 If it found more than 1 gamepad, the boolean connected is set to true and the debug text for the Input Source and the Button Mapping is set to "Input Source: Gamepad".
 
 ### CheckForControllers() Disconnected
+
 ```C#
             else if (connected && allGamepads.Count == 0) {
                 connected = false;
@@ -474,6 +489,7 @@ If it found more than 1 gamepad, the boolean connected is set to true and the de
 If it is no longer able to find any connected gamepads, connected is set to false and Input Source and the Button Mapping are set back to Keyboard.
 
 ### CheckForControllers() Interval
+
 ```C#
             yield return new WaitForSeconds(1f);
         }
@@ -481,6 +497,7 @@ If it is no longer able to find any connected gamepads, connected is set to fals
 To avoid infinite loops, the subroutine will take a 1-second interval at the end of the loop.
 
 ## Full Code Reference
+
 ```C#
 using System.Collections;
 using System.Collections.Generic;
