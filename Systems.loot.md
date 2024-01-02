@@ -2,7 +2,7 @@
 > 
 Author: Ash Neale
 
-Updated: 29/12/2023
+Updated: 02/01/24
 
 ## Overview
 
@@ -25,7 +25,7 @@ None
 
 ## Use Case
 
-This Script will be used in Shops and when objects are destroyed and keeping the value between values
+This Script will be used to increase and decrease the players Jem amount, to be used in future implimentation of shops and when jems are found from broken objects.
 
 ## Breakdown of code
 
@@ -83,48 +83,48 @@ These statements keeps CurrentJem above 0 and below MaxJem to prevent future pos
 ## Full code reference
 
 `using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+ using System.Collections.Generic;
+ using UnityEngine;
 
-public class Jem : MonoBehaviour
-{
-    public int MaxJem = 10;
-    public int CurrentJem;
-    int BoxJem = 0;
-   
+ public class Loot : MonoBehaviour
+ {
+     public int MaxJem = 10;
+     public int CurrentJem;
 
 
-    void Start()
-    {
-        CurrentJem = PlayerPrefs.GetInt("amount");
-    }
 
-    // Checking player Jem
-    void Update()
-    {
-        if (CurrentJem <= 0)
-        {
-            CurrentJem = 0;
-          
-        }
-        if (CurrentJem >= MaxJem)
-        {
-            CurrentJem = MaxJem;
-        }
-    }
+     void Start()
+     {
+         CurrentJem = PlayerPrefs.GetInt("amount");
+     }
 
-    // Health increase and decrease functions
-    public void GetJem()
-    {
-        CurrentJem++;
-        PlayerPrefs.SetInt("amount", CurrentJem);
-    }
+     // Checking player Jem
+     void Update()
+     {
+         if (CurrentJem <= 0)
+         {
+             CurrentJem = 0;
 
-    public void LoseJem()
-    {
-        CurrentJem--;
-        PlayerPrefs.SetInt("amount", CurrentJem);
-    }`
+         }
+         if (CurrentJem >= MaxJem)
+         {
+             CurrentJem = MaxJem;
+         }
+      }
+
+     // Jem increase and decrease functions
+     public void GetJem()
+     {
+         CurrentJem++;
+         PlayerPrefs.SetInt("amount", CurrentJem);
+     }
+
+     public void LoseJem()
+     {
+         CurrentJem--;
+         PlayerPrefs.SetInt("amount", CurrentJem);
+     }
+ }`
 
 
 
