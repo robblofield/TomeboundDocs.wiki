@@ -97,7 +97,7 @@ default(Vector3), string objectTag = null, Transform customTransform = null)
 
 The function handles everything about the character grabbing the specific object.
 
-### GrabObject Initialization
+### GrabObject() Initialization
 ```C#
 public void GrabObject(string objectName = null, Vector3 direction = default(Vector3), string objectTag = null, Transform customTransform = null)
 	{
@@ -146,7 +146,7 @@ If the parameter is not set, it casts a ray in every 4 directions. If a ray dete
 
 
 
-### GrabObject Grabbing the Tome
+### GrabObject() Grabbing the Tome
 ```C#
                     //If the Grabbing Object was the book
                     if(collision.grabbingObject.tag == "Book"){
