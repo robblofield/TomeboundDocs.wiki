@@ -341,7 +341,6 @@ It can release the object by activating the ability again.
 As further functionality, if there would be an idea for the additional abilities for player characters, any data and methods will be stored in the Action_Abilities. 
 
 ## Full Code Reference
-Paste the full script below within the code block area.
 ```C#
 using System.Collections;
 using System.Collections.Generic;
