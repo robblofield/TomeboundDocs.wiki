@@ -55,10 +55,10 @@ It determines the size of the SphereCast used in the checkGateColliding() functi
 **LayerMask layerMaskGate:**
 A variable is used in the function checkGateColliding() and it should select only a layer "Gate" to locate only the Gate GameObject colliding with it.
 
-**GameObject collidingGate**
+**GameObject collidingGate:**
 A local GameObject variable to store the Gate which is colliding with the SphereCast.
 
-**float currentHitDistance**
+**float currentHitDistance:**
 A local value which stores the scaler distance between the character and the collidingGate.
 
 ## checkGateColliding()
