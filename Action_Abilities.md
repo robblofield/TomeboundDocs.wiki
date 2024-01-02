@@ -77,16 +77,16 @@ A GameObject references to the Drones.prehab. Used for the Instantiation.
 **GameObject localDrones:**
 A local reference to the instantiated Drones GameObjects.
 
-**GridBasedMovement1 movement**
+**GridBasedMovement1 movement:**
 A reference to its GridBasedMovement1.cs component.
 
-**private GameManager gameManager**
+**GameManager gameManager:**
 A reference for the GameManager.cs in the scene.
 
-**public enum Abilities**
+**enum Abilities:**
 A database which stores the types of Abilities. So far there are two; SpawnPortals and SpawnDrones.
 
-**public Abilities ability**
+**Abilities ability:**
 Hold a type of ability that this player character can use. It can be selected from the Inspector Menu in Unity too.
 
 ## Awake()
