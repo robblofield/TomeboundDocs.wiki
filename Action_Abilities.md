@@ -5,15 +5,15 @@
 *Holds data and methods relating to the player character's ability systems including spawning portals and drones. It takes part in the "Action".*
 
 ## Dependencies
-GameManager.cs
-Player.cs
-GridBasedMovement1.cs
-BaseObjectData.cs
-GameObject Wizard X
-GameObject Wizard Y
-Drones.prehab
-PortalStart.Prehab
-PortalExit.Prehab
+* GameManager.cs
+* Player.cs
+* GridBasedMovement1.cs
+* BaseObjectData.cs
+* GameObject Wizard X
+* GameObject Wizard Y
+* Drones.prehab
+* PortalStart.Prehab
+* PortalExit.Prehab
 
 ## Contents
 * Use case
