@@ -53,13 +53,31 @@ public float respawnTime;
 private float startTime;
 public float length;
 ```
-**GameObject exampleGo:**
-A description of what this variable is used for.
+**public Transform jumpStart:**
+This is the start point of the lava enemy's jump.
 
-**Vector3 exampleDest:**
-A description of what this variable is used for.
+**public Transform jumpEnd:**
+This is the end point of the lava enemy's jump.
 
-repeat for all variables...
+**public float dist:**
+Measures the distance between the lava enemy's current position and jumpEnd.
+
+**public GameObject enemy:**
+Represents the GameObject of the lava enemy.
+
+**private GameObject currentInstance:**
+Represents the GameObject assigned to the enemy's currentInstance;
+
+**public float journeyTime = 1.0f:**
+This variable defines the time it takes for the lava enemy to complete one jump from the start point to the end point.
+
+**public float respawnTime:**
+This variable defines the amount of time it takes for the lava enemy to respawn after it reaches the end point.
+
+**private float startTime:**
+This variable defines the start time of the jump.
+
+**
 
 ## Method/Function_1()
 ```C#
