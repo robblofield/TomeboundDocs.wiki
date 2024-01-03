@@ -40,13 +40,18 @@ public class LavaLauncher : MonoBehaviour
 
 ## Variables
 ```C#
-public GameObject exampleGo;
-private Vector3 exampleDest;
-private Quaternion exampleRot;
+public Transform jumpStart;
+public Transform jumpEnd;
 
-public bool exampleBool;
-public int exampleInt;
-public float exampleFloat;
+public float dist;
+
+public GameObject enemy;
+private GameObject currentInstance;
+
+public float journeyTime = 1.0f;
+public float respawnTime;
+private float startTime;
+public float length;
 ```
 **GameObject exampleGo:**
 A description of what this variable is used for.
