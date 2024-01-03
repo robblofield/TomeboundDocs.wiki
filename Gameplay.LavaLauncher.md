@@ -5,7 +5,7 @@
 * A script that launches a lava enemy out of the ground from one tile to another using the slerp function.
 
 ## Dependencies
-List any Game Objects (Scripts, prefabs, 3D/2D Assets, Materials/Shaders) required for the script to run
+N/A
 
 ## Contents
 * Use case
@@ -13,31 +13,31 @@ List any Game Objects (Scripts, prefabs, 3D/2D Assets, Materials/Shaders) requir
   * Using Statements
   * Class Declaration
   * Variables
-  * Method/Function_1()
-  * Method/Function_2()
-  * Method/Function_3()
+  * Method/Start()
+  * Method/Update()
+  * Method/ArcLoop()
+  * Method/StartEnemy()
+  * Method/OnCollisionEnter(Collision collision)
 * Future Expansion
 * Full Code Reference
 
 ## Use case
-Describe the scenario where this is currently used in the game and the functionality it aims to provide. Where possible indicate how it might be used in the future in other cases.
+This is currently being used to add another element of difficulty to a level by giving the player an extra enemy to pass without taking damage.
 
 ## Breakdown of Code
 ## Using Statements
 ```C#
 // Paste in your "Using" statements.
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 ```
-If there is anything unusual or non-standard needed within this section of the script - discuss it here.
 
 
 ## Class Declaration
 ```C#
-public class C#ScriptTitle : MonoBehaviour
+public class LavaLauncher : MonoBehaviour
 ```
-If the script is inheriting from anything other than MonoBehaviour - discuss it here.
+
 ## Variables
 ```C#
 public GameObject exampleGo;
