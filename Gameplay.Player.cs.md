@@ -85,7 +85,7 @@ A local reference to the Action Asset.
 **GameManager gameManager:**
 A local reference to the GameManager.cs.
 
-**GameObject book**
+**GameObject book:**
 A data of the GameObject Tome.
 
 ## Awake()
@@ -210,7 +210,7 @@ This section handles the movement of the PortalStart asset which takes a part of
 
 If the asset is not moving, it executes the method MoveCursor in Action_Abilities.cs to move the portals in regards to values of inputX and inputY.
 
-## GrabAction
+## GrabAction()
 ```C#
         public void GrabAction(InputAction.CallbackContext context)
 	{
@@ -226,7 +226,7 @@ A callback method for the Grab action.
 
 If the character is not grabbing any object, it executes GrabObject() in Action_Grab.cs to grab the object with the tag "Tome", and it executes ReleaseObject() to the object if the character is grabbing it instead.
 
-## GrabAction
+## SwapAction()
 ```C#
 	public void SwapAction(InputAction.CallbackContext context)
 	{
@@ -319,7 +319,7 @@ If the player no longer uses the ability in Action_Abilities, it switches back t
 A function to change the current keybind of the action in the PlayerInputActions. It is not used in the current build.
 
 ## Future Expansion
-The function OnControlsChanged is yet to be implemented.
+The function OnControlsChanged() is yet to be implemented.
 When there are additional actions for players to use, additional callback methods are required as well.
 
 ## Full Code Reference
