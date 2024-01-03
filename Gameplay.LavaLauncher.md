@@ -130,7 +130,7 @@ This method calls the StartEnemy function.
         }
     }    
 ```
-This code 
+The update function carries out one slerp (spherical interpolation) of the lava enemy from the start point to the end point. A centre point is created for the movement and the lava enemy interpolates relative to that point. The distance is also found between the two points in the current instance. If this is less than a certain value, it will destroy the current instance and start the coroutine named ArcLoop.
 
 
 ## Future Expansion
