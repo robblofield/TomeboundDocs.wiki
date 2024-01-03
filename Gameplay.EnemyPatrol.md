@@ -2,7 +2,7 @@
 ###### Author: Shahrzad Beevis
 ###### Last Updated: 04/12/2023
 ## Overview
-* A script that controls a patrolling enemy, that moves between two points and quickly moves to block the player when they are within a certain radius of the enemy. It also changes it's appearance when it is in blocking mode - and can be frozen for a specified number of seconds when another game object (e.g water) is dropped on to it. *
+*A script that controls a patrolling enemy, that moves between two points and quickly moves to block the player when they are within a certain radius of the enemy. It also changes it's appearance when it is in blocking mode - and can be frozen for a specified number of seconds when another game object (e.g. water) is dropped on to it.*
 
 ## Dependencies
 N/A
