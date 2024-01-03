@@ -154,12 +154,81 @@ This function instantiates the enemy in the current instance using the start pos
 
 
 ## Future Expansion
-Describe any plans to expand the script in the future with further functionality
+N/A
 
 ## Full Code Reference
 Paste the full script below within the code block area.
 ```C#
-//Paste the full code here
+using System.Collections;
+using UnityEngine;
+
+public class LavaLauncher : MonoBehaviour
+{
+
+    public Transform jumpStart;
+    public Transform jumpEnd;
+
+    public float dist;
+
+    public GameObject enemy;
+    private GameObject currentInstance;
+
+    public float journeyTime = 1.0f;
+    public float respawnTime;
+    private float startTime;
+    public float length;
+
+    void Start()
+    {
+        StartEnemy();
+
+    }
+
+    void Update()
+    {
+
+        if (currentInstance != null)
+        {
+            Vector3 center = (jumpStart.position + jumpEnd.position) * 0.5F;
+
+            center -= new Vector3(0, 1, 0);
+
+            Vector3 riseRelCenter = jumpStart.position - center;
+            Vector3 setRelCenter = jumpEnd.position - center;
+
+            length = Vector3.Distance(jumpStart.transform.position, jumpEnd.transform.position);
+
+            float fracComplete = (Time.time - startTime) / journeyTime;
+
+            currentInstance.transform.position = Vector3.Slerp(riseRelCenter, setRelCenter, fracComplete);
+            currentInstance.transform.position += center;
+
+            dist = Vector3.Distance(currentInstance.transform.position, jumpEnd.position);
+
+            if (dist <= 0.1f)
+            {
+                Destroy(currentInstance);
+                dist = 1;
+
+                StartCoroutine(ArcLoop());
+            }
+
+
+        }
+    }
+    IEnumerator ArcLoop()
+    {
+        yield return new WaitForSeconds(respawnTime);
+        StartEnemy();
+    }
+
+    void StartEnemy()
+    {
+        currentInstance = Instantiate(enemy, jumpStart.position, jumpStart.rotation);
+        startTime = Time.time;
+    }
+
+}
 
 
 ```
