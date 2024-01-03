@@ -138,6 +138,27 @@ Furthermore, if both player characters hold the Tome, movementLocked is set to f
 
 Under any other conditions, the movementLocked is set to true.
 
+### Update() Set Y Position of the Tome
+```C#
+       if(isWizXHolding || isWizYHolding){
+            if(!isHeld){
+                floatTome(floatHeight);
+                isHeld = true;
+            }
+        }else{
+            if(isHeld){
+                floatTome(origHeight);
+                isHeld = false;
+            }
+        }
+    }
+```
+The rest of the function sets the Y Position of the Tome using the function floatTime().
+
+If the Tome is held by WizX or WizY, the boolean isHeld is set to true and the Tome is launched up in the air by the amount of the variable floatHeight.
+
+If the Tome is released by both of the player characters, the isHeld is set to false and the Tome is grounded regarding the variable origHeight.
+
 ## SetDistanceBetweenX()
 ```C#
     public void SetDistanceBetweenWizX(Transform trans){
