@@ -120,7 +120,7 @@ A function which casts a ray upwards from the position set in the Vector3 parame
 
 It returns true if a ray collides with any collider and gets GameObject data as the variable collidingObject.
 
-** TeleportObject()
+## TeleportObject()
 ```C#
     public void TeleportObject()
     {
