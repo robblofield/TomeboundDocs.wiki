@@ -1,4 +1,4 @@
-# Category.C#ScriptTitle
+# Gameplay.Player.cs
 ###### Author: Youngju Yun
 ###### Last Updated: 03/01/2023
 ## Overview
