@@ -87,16 +87,50 @@ This variable defines the start time of the jump.
 
 **
 
-## Method/Function_1()
+## Start()
 ```C#
-    void Method/Function_1()
+    private void Start()
     {
-        // code from Method/Function_1
+        StartEnemy();
     }
 ```
-Describe what is happening in the method/function. Explain each line of code and how/why it is used.
+This method calls the StartEnemy function.
 
-repeat for all methods/functions in the script....
+## Update()
+```C#
+    void Update()
+    {
+        if (currentInstance != null)
+        {
+            Vector3 center = (jumpStart.position + jumpEnd.position) * 0.5F;
+
+            center -= new Vector3(0, 1, 0);
+
+            Vector3 riseRelCenter = jumpStart.position - center;
+            Vector3 setRelCenter = jumpEnd.position - center;
+
+            length = Vector3.Distance(jumpStart.transform.position, jumpEnd.transform.position);
+
+            float fracComplete = (Time.time - startTime) / journeyTime;
+
+            currentInstance.transform.position = Vector3.Slerp(riseRelCenter, setRelCenter, fracComplete);
+            currentInstance.transform.position += center;
+
+            dist = Vector3.Distance(currentInstance.transform.position, jumpEnd.position);
+
+            if (dist <= 0.1f)
+            {
+                Destroy(currentInstance);
+                dist = 1;
+
+                StartCoroutine(ArcLoop());
+            }
+
+
+        }
+    }    
+```
+This code 
 
 
 ## Future Expansion
