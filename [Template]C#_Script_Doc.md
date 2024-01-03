@@ -1,8 +1,8 @@
-# Category.C#ScriptTitle
-###### Author: Name
-###### Last Updated: DD/MM/YYYY
+# Gameplay.LavaLauncher
+###### Author: Joel O'Halloran
+###### Last Updated: 03/01/2024
 ## Overview
-*A one sentence summary of the script you've created. What it does is it modular, is it part of a wider script system.*
+* A script that launches a lava enemy out of the ground from one tile to another using the slerp function.
 
 ## Dependencies
 List any Game Objects (Scripts, prefabs, 3D/2D Assets, Materials/Shaders) required for the script to run
