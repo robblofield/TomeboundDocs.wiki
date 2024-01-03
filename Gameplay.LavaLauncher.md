@@ -130,7 +130,7 @@ This method calls the StartEnemy function.
 ```
 The update function carries out one slerp (spherical interpolation) of the lava enemy from the start point to the end point. A centre point is created for the movement and the lava enemy interpolates relative to that point. The distance is also found between the two points in the current instance. If this is less than a certain value, it will destroy the current instance and start the coroutine named ArcLoop.
 
-##ArcLoop()
+## ArcLoop()
 ```C#
     IEnumerator ArcLoop()
     {
@@ -140,7 +140,7 @@ The update function carries out one slerp (spherical interpolation) of the lava 
 ```
 This coroutine controls the respawn time after the lava enemy has carried out one interpolation between the start and end points. The StartEnemy function is also called.
 
-##StartEnemy()
+## StartEnemy()
 ```C#
     void StartEnemy()
     {
