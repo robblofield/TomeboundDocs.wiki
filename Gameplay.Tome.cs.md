@@ -5,11 +5,11 @@
 *The script for the GameObject Tome and has access to both of the player characters, wizard X and Y. It takes part in the "Gameplay".*
 
 ## Dependencies
-* Wizard X and Y GameObject
 * GridBasedMovement.cs
 * CollisionChecker.cs
 * BaseObjectData.cs
 * GameManager.cs
+* GameObject Wizard X and Y
 
 ## Contents
 * Use case
