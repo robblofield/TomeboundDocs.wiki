@@ -140,8 +140,19 @@ The update function carries out one slerp (spherical interpolation) of the lava 
         StartEnemy();
     }
 ```
-
 This coroutine controls the respawn time after the lava enemy has carried out one interpolation between the start and end points. The StartEnemy function is also called.
+
+##StartEnemy()
+```C#
+    void StartEnemy()
+    {
+        currentInstance = Instantiate(enemy, jumpStart.position, jumpStart.rotation);
+        startTime = Time.time;
+    }    
+```
+This function instantiates the enemy in the current instance using the start position and end position. the startTime variable is also assigned the value of Time.time.
+
+
 
 ## Future Expansion
 Describe any plans to expand the script in the future with further functionality
