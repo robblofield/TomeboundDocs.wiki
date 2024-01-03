@@ -84,7 +84,6 @@ This variable defines the amount of time it takes for the lava enemy to respawn 
 
 This variable defines the start time of the jump.
 
-**
 
 ## Start()
 ```C#
