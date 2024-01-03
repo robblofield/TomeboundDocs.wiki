@@ -5,9 +5,9 @@
 *A script which should be attached to every Gate GameObject, handles everything about sending the player characters and the Tome to the other side of the corresponding Gate. It takes form of the "Gameplay".*
 
 ## Dependencies
-EnterGate.cs
-Player.cs
-GameManager.cs
+* EnterGate.cs
+* Player.cs
+* GameManager.cs
 * GameObject Gate
 * GameObject Gate with the same ID
 * GameObject Player character and the Tome
