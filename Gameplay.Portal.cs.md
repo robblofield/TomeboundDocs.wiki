@@ -151,7 +151,7 @@ Firstly, it finds all the Lava tile GameObjects in the Scene.
 
 Then inside of the foreach loop, if x and z global position of one of the lava tiles with that of the portal, it means the lava tile is below, therefore it returns true.
 
-** transportObject()
+## transportObject()
 ```C#
     private IEnumerator transportObject(){
         float maxLoops = 10f; //Failsafe for infinite while loop
