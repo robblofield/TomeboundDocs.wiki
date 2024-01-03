@@ -17,7 +17,6 @@ N/A
   * Method/Update()
   * Method/ArcLoop()
   * Method/StartEnemy()
-  * Method/OnCollisionEnter(Collision collision)
 * Future Expansion
 * Full Code Reference
 
