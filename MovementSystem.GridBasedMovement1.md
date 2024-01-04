@@ -55,6 +55,9 @@ A boolean that locks the horizontal movement of the player character. Set true i
 **bool yLocked:**
 A boolean that locks the vertical movement of the player character. Set true if the character was named "Wizard X".
 
+**bool movementLocked:**
+If a boolean is set to false, the character can move in any direction regardless of the xLocked or yLocked set to true.
+
 **bool lockRotation:**
 A boolean set during the MoveObject() coroutine.
 
