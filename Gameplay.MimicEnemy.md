@@ -152,7 +152,6 @@ public class MimicEnemy : MonoBehaviour
             previousPlayerPosition = playerTransform.position;
         }
 
-        //check if the other player is moving and switch if needed
         if (playerWizardY.GetComponent<gridBasedMovement>().isMoving)
         {
             playerTransform = playerWizardY.transform;
