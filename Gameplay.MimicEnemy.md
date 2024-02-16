@@ -93,11 +93,11 @@ This method is executed once when the script starts. It checks if both player Ga
         previousPlayerPosition = playerTransform.position;
     }
 
-    if (playerWizardY.GetComponent<gridBasedMovement>().isMoving)
+    if (playerWizardY.GetComponent<GridBasedMovement1>().isMoving)
     {
         playerTransform = playerWizardY.transform;
     }
-    else if (playerWizardX.GetComponent<gridBasedMovement>().isMoving)
+    else if (playerWizardX.GetComponent<GridBasedMovement1>().isMoving)
     {
         playerTransform = playerWizardX.transform;
     }
@@ -105,7 +105,7 @@ This method is executed once when the script starts. It checks if both player Ga
 
 ```
 
-This method is executed every frame. It starts by checking if isFollowing is true, if so it then calculates the movement direction based on the change in the player's position. The method also inverts the movement on the z-axis allowing the enemy to move closer to you as you move through the map. It then mimics the player's movement by updating the enemy's position using Vector3.MoveTowards and updates previousPlayerPosition for the next frame. Following this it checks if either player is currently moving (isMoving is part of the gridBasedMovement script) - If playerWizardY is moving, it updates playerTransform to target playerWizardY. If playerWizardX is moving, it updates playerTransform to target playerWizardX.
+This method is executed every frame. It starts by checking if isFollowing is true, if so it then calculates the movement direction based on the change in the player's position. The method also inverts the movement on the z-axis allowing the enemy to move closer to you as you move through the map. It then mimics the player's movement by updating the enemy's position using Vector3.MoveTowards and updates previousPlayerPosition for the next frame. Following this it checks if either player is currently moving (isMoving is part of the GridBasedMovement1 script) - If playerWizardY is moving, it updates playerTransform to target playerWizardY. If playerWizardX is moving, it updates playerTransform to target playerWizardX.
 
 ## Future Expansion
 N/A
@@ -152,11 +152,11 @@ public class MimicEnemy : MonoBehaviour
             previousPlayerPosition = playerTransform.position;
         }
 
-        if (playerWizardY.GetComponent<gridBasedMovement>().isMoving)
+        if (playerWizardY.GetComponent<GridBasedMovement1>().isMoving)
         {
             playerTransform = playerWizardY.transform;
         }
-        else if (playerWizardX.GetComponent<gridBasedMovement>().isMoving)
+        else if (playerWizardX.GetComponent<GridBasedMovement1>().isMoving)
         {
             playerTransform = playerWizardX.transform;
         }
