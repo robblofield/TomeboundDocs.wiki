@@ -32,8 +32,8 @@ public class MimicEnemy : MonoBehaviour
 ```
 ## Variables
 ```C#
-[SerializeField] private GameObject playerObject1; 
-[SerializeField] private GameObject playerObject2; 
+[SerializeField] private GameObject playerWizardY; 
+[SerializeField] private GameObject playerWizardX; 
 
 private Transform playerTransform;
 private bool isFollowing = true; 
@@ -41,9 +41,9 @@ private Vector3 previousPlayerPosition;
 
 public float movementSpeed = 5f; 
 ```
-**[SerializeField] private GameObject playerObject1 & [SerializeField] private GameObject playerObject2:**
+**[SerializeField] private GameObject playerWizardY & [SerializeField] private GameObject playerWizardX:**
 
-These lines declare two private GameObject variables, playerObject1 and playerObject2 - both of which are editable within the inspector where the relevant GameObjects will be applied.
+These lines declare two private GameObject variables, playerWizardY and playerWizardX - both of which are editable within the inspector where the relevant GameObjects will be applied.
 
 **private Transform playerTransform:**
 
@@ -65,23 +65,22 @@ Declares a public float variable movementSpeed and initializes it to 5f. This va
 ```C#
     void Start()
 {
-    if (playerObject1 == null || playerObject2 == null)
+    if (playerWizardY == null || playerWizardX == null)
     {
         Debug.LogError("Player GameObjects not assigned to MimicEnemy script");
         return;
     }
 
-    playerTransform = playerObject1.transform;
+    playerTransform = playerWizardY.transform;
     previousPlayerPosition = playerTransform.position;
-}
+}}
 
 ```
-This method is executed once when the script starts. It checks if both player GameObjects are assigned. If they are not, it logs an error to the console and exits the Start method. It then sets playerTransform to the Transform component of playerObject1 and initialises previousPlayerPosition to the starting position of the selected player.
+This method is executed once when the script starts. It checks if both player GameObjects are assigned. If they are not, it logs an error to the console and exits the Start method. It then sets playerTransform to the Transform component of playerWizardY and initialises previousPlayerPosition to the starting position of the selected player.
 
 ## Update()
 ```C#
-    void Update()
-{
+    {
     if (isFollowing)
     {
         Vector3 movementDirection = playerTransform.position - previousPlayerPosition;
@@ -94,19 +93,19 @@ This method is executed once when the script starts. It checks if both player Ga
         previousPlayerPosition = playerTransform.position;
     }
 
-    if (playerObject1.GetComponent<gridBasedMovement>().isMoving)
+    if (playerWizardY.GetComponent<gridBasedMovement>().isMoving)
     {
-        playerTransform = playerObject1.transform;
+        playerTransform = playerWizardY.transform;
     }
-    else if (playerObject2.GetComponent<gridBasedMovement>().isMoving)
+    else if (playerWizardX.GetComponent<gridBasedMovement>().isMoving)
     {
-        playerTransform = playerObject2.transform;
+        playerTransform = playerWizardX.transform;
     }
 }
 
 ```
 
-This method is executed every frame. It starts by checking if isFollowing is true, if so it then calculates the movement direction based on the change in the player's position. The method also inverts the movement on the z-axis allowing the enemy to move closer to you as you move through the map. It then mimics the player's movement by updating the enemy's position using Vector3.MoveTowards and updates previousPlayerPosition for the next frame. Following this it checks if either player is currently moving (isMoving is part of the gridBasedMovement script) - If playerObject1 is moving, it updates playerTransform to target playerObject1. If playerObject2 is moving, it updates playerTransform to target playerObject2.
+This method is executed every frame. It starts by checking if isFollowing is true, if so it then calculates the movement direction based on the change in the player's position. The method also inverts the movement on the z-axis allowing the enemy to move closer to you as you move through the map. It then mimics the player's movement by updating the enemy's position using Vector3.MoveTowards and updates previousPlayerPosition for the next frame. Following this it checks if either player is currently moving (isMoving is part of the gridBasedMovement script) - If playerWizardY is moving, it updates playerTransform to target playerWizardY. If playerWizardX is moving, it updates playerTransform to target playerWizardX.
 
 ## Future Expansion
 N/A
@@ -118,8 +117,8 @@ using UnityEngine;
 
 public class MimicEnemy : MonoBehaviour
 {
-    [SerializeField] private GameObject playerObject1; 
-    [SerializeField] private GameObject playerObject2; 
+    [SerializeField] private GameObject playerWizardY; 
+    [SerializeField] private GameObject playerWizardX; 
 
     private Transform playerTransform;
     private bool isFollowing = true; 
@@ -129,13 +128,13 @@ public class MimicEnemy : MonoBehaviour
 
     void Start()
     {
-        if (playerObject1 == null || playerObject2 == null)
+        if (playerWizardY == null || playerWizardX == null)
         {
             Debug.LogError("Player GameObjects not assigned to MimicEnemy script");
             return;
         }
 
-        playerTransform = playerObject1.transform;
+        playerTransform = playerWizardY.transform;
         previousPlayerPosition = playerTransform.position;
     }
 
@@ -144,7 +143,7 @@ public class MimicEnemy : MonoBehaviour
         if (isFollowing)
         {
             Vector3 movementDirection = playerTransform.position - previousPlayerPosition;
-
+            
             movementDirection.z = -movementDirection.z;
 
             Vector3 targetPosition = transform.position + movementDirection;
@@ -153,19 +152,19 @@ public class MimicEnemy : MonoBehaviour
             previousPlayerPosition = playerTransform.position;
         }
 
-        if (playerObject1.GetComponent<gridBasedMovement>().isMoving)
+        //check if the other player is moving and switch if needed
+        if (playerWizardY.GetComponent<gridBasedMovement>().isMoving)
         {
-            playerTransform = playerObject1.transform;
+            playerTransform = playerWizardY.transform;
         }
-        else if (playerObject2.GetComponent<gridBasedMovement>().isMoving)
+        else if (playerWizardX.GetComponent<gridBasedMovement>().isMoving)
         {
-            playerTransform = playerObject2.transform;
+            playerTransform = playerWizardX.transform;
         }
     }
 
    
 }
-
 
 
 ```
