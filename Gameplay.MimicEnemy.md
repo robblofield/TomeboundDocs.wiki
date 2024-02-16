@@ -1,6 +1,6 @@
 # Gameplay.MimicEnemy
 ###### Author: Shahrzad Beevis
-###### Last Updated: 04/12/2023
+###### Last Updated: 16/02/2024
 ## Overview
 *A script that controls a 'mimic enemy', making the GameObject it is attached to mimic and mirror the players movements based on movement direction.*
 
