@@ -5,8 +5,8 @@
 *A script that controls the damage effect that a steam column has on an object.*
 
 ## Dependencies
-Slab.prefab
-Gameplay.Health
+* Slab.prefab
+* Health.cs
 
 ## Contents
 * Use case
@@ -31,8 +31,9 @@ using UnityEngine;
 public class SteamDamage : MonoBehaviour
 ```
 ## Variables
+```C#
+N/A
 ```
-** N/A
 
 ## OnTriggerEnter(Collider collision)
 ```C#
