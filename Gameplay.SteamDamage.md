@@ -13,7 +13,6 @@
 * Breakdown of code
   * Using Statements
   * Class Declaration
-  * Variables
   * Method/OnTriggerEnter(Collider collision)
 * Future Expansion
 * Full Code Reference
@@ -29,10 +28,6 @@ using UnityEngine;
 ## Class Declaration
 ```C#
 public class SteamDamage : MonoBehaviour
-```
-## Variables
-```C#
-N/A
 ```
 
 ## OnTriggerEnter(Collider collision)
