@@ -61,7 +61,9 @@ N/A
 }
 
 ```
-This method..
+This method detects collisions with GameObjects tagged as "Player" or "Barrel" in the game scene. If the collision involves a "Player", it attempts to reduce the player's health by accessing its Health component and calling the TakeDamage method within the Health.cs script with a damage value of 1. It then also logs a message to the console indicating that the player took damage. 
+
+If the collision involves a "Barrel", the code destroys the barrel GameObject. Additionally, if the GameObject triggering the collider lacks a Health component when tagged as "Player", it logs a warning message to the console.
 
 ## Future Expansion
 N/A
