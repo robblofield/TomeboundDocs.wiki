@@ -56,6 +56,11 @@ public enum BossState
     Defeated
 }
 
+
+```
+This is an enumeration named BossState, defining various states the boss character can be in during gameplay. Each state represents a distinct behaviour or phase of the boss, such as 'Patrolling", 'Transformation', 'Defeated', etc. These states are used elsewhere in the script to manage the boss's actions, animations, and transitions between different phases throughout the game.
+
+
 ## Class Declaration
 ```C#
 using TMPro;
@@ -67,11 +72,9 @@ using UnityEngine;
 
 public BossState currentState = BossState.Patrolling;
 
-[Header("Health Settings")]
 [SerializeField] private int maxHealth = 120;
 [SerializeField] private int currentHealth;
 
-[Header("Thresholds")]
 [SerializeField] private int transformThreshold = 100;
 [SerializeField] private int phase2Threshold = 80;
 [SerializeField] private int phase3Threshold = 60;
@@ -79,18 +82,14 @@ public BossState currentState = BossState.Patrolling;
 [SerializeField] private int targetHit2Threshold = 20;
 [SerializeField] private int targetHit3Threshold = 0;
 
-[Header("Damage Settings")]
 [SerializeField] private int waterDamage = 20;
 
-[Header("Timers")]
 [SerializeField] private int destructionDuration = 5;
 [SerializeField] private int transformDuration = 5;
 private float destructionTimer;
 
-[Header("Debug")]
 public TextMeshProUGUI bossStateText;
 
-[Header("Boss Models")]
 public GameObject patrollingBossModel;
 public GameObject transformationBossModel;
 
@@ -101,9 +100,42 @@ private FloorDetector floorDetector;
 private Animator bossAnimator;
 
 ```
-**[SerializeField] private GameObject playerWizardY & [SerializeField] private GameObject playerWizardX:**
+**public BossState currentState = BossState.Patrolling:**
 
-These lines declare two private GameObject variables, playerWizardY and playerWizardX - both of which are editable within the inspector where the relevant GameObjects will be applied.
+This variable of type BossState represents the current state of the boss, which can be one of the several predefined states like 'Patrolling,' 'Transformation,' 'Phase1_Bomberman,' etc. detailed at the top of the script within the enum declaration.
+
+**[SerializeField] private int maxHealth = 120 & [SerializeField] private int currentHealth:**
+
+These variables define the maximum and current health points of the boss, respectively - both of which are editable within the inspector.
+
+**[SerializeField] private int transformThreshold = 100, [SerializeField] private int phase2Threshold = 80, [SerializeField] private int phase3Threshold = 60, [SerializeField] private int targetHit1Threshold = 40, [SerializeField] private int targetHit2Threshold = 20 & [SerializeField] private int targetHit3Threshold = 0:**
+
+These thresholds determine at which health points the boss transitions between different phases or behaviours.
+
+**[SerializeField] private int waterDamage = 20:**
+
+This variable defines the amount of damage the boss receives when it comes into contact with water.
+
+**[SerializeField] private int destructionDuration = 5 & [SerializeField] private int transformDuration = 5:**
+
+These variables specify the duration for the destruction and transformation phases.
+
+**private float destructionTimer:**
+
+This variable is used to keep track of the time remaining for the destruction phase.
+
+**public TextMeshProUGUI bossStateText:**
+
+This TMPro game object is assigned within the inspector and displays the current state the boss is in for debugging purposes.
+
+**public GameObject patrollingBossModel &  public GameObject transformationBossModel:**
+
+These variables hold references to GameObjects representing models of the boss before and after transformation when the boss fight is triggered.
+
+**private TileManager tileManager, private GridBasedMovement1 playerMovement, private FloorDetector floorDetector & private Animator bossAnimator:**
+
+These variables hold references to other components and scripts used by the boss controller.
+
 
 ## Start()
 ```C#
@@ -120,7 +152,7 @@ void Start()
     floorDetector = FindObjectOfType<FloorDetector>();
 }
 ```
-
+In the Start method, the boss's current health is initialised, and references to necessary components and managers are obtained. If the TileManager is not found in the scene, an error message is logged.
 
 ## Update()
 ```C#
@@ -136,7 +168,7 @@ void Update()
 }
 
 ```
-Method explanation
+The Update method is responsible for handling state switch input and logic. It also updates the boss's state debugging text if the bossStateText variable is assigned.
 
 
 ## HandleStateLogic()
@@ -222,6 +254,24 @@ void HandleStateLogic()
     }
 }
 ```
+
+This method is responsible for managing the behaviour of the boss based on its current state (currentState). It utilises a switch statement to handle different cases, each corresponding to a specific boss state. Here's a breakdown of what it does for each case:
+
+* Patrolling: Sets animation parameters to indicate boss behaviour. If the boss's health falls below a certain threshold, it triggers a transition to the transformation state.
+
+* Transformation: Checks if a specific opening dialogue controller has ended its dialogue. If so, transitions to the next phase.
+
+* Phase1_Bomberman: Sets animation parameters for the corresponding behaviour. If the player is not on floor 3, it transitions to the confused state.
+
+* Phase1_Confused: Adjusts animation parameters to reflect the confused state. If the boss's health falls below a threshold, it transitions to phase 2. Additionally, if the player returns to floor 3 before reaching the phase 2 threshold, it reverts to the Phase1_Bomberman state.
+
+* Phase2: Sets animation parameters. If the boss's health falls below a certain threshold, it transitions to the destruction state.
+
+* Destruction: Decrements a timer and transitions to the next phase when the timer reaches zero.
+
+* Phase3_Arm1Smash, Phase3_Arm2Smash & Phase3_HeadSmash: Each phase checks the boss's health against a specific threshold and transitions to the next phase accordingly.
+
+* Defeated: No action is taken in this case, the state is simply set to defeated.
 
 ## HandleStateSwitchInput()
 ```C#
@@ -331,7 +381,7 @@ void HandleStateSwitchInput()
 }
 
 ```
-
+The HandleStateSwitchInput() function controls the manual switching of states for debugging purposes. Initially unlocking both x and y movements, it listens for specific key presses (0-9) corresponding to various states. Upon detecting a key press, it ensures that the boss's current state is not already the desired state before initiating a transition. Each transition involves setting animation parameters, updating the boss's current health, and logging the state change. Additionally, movement locking is adjusted based on the current state: if the boss is transforming, both x and y movements are locked, while in the Patrolling or Defeated state, only y movement is restricted as the player has returned to their usual restricted movement in these states.
 
 ## DamageBoss(int damage)
 ```C#
@@ -357,6 +407,8 @@ public void DamageBoss(int damage)
 }
 ```
 
+The DamageBoss() function handles damage inflicted on the boss. It first checks if the boss is in a state where it cannot take damage, such as during Destruction or Transformation phases. If so, it logs a message and exits the function. Otherwise, it deducts the specified damage from the boss's current health and logs the updated health status. If the boss's health falls below zero while in Phase 2, it triggers a transition to the Destruction phase. If the boss's health reaches zero or below in any other state, it initiates a transition to the Defeated state, marking the boss as defeated. This method encapsulates the boss's response to damage, managing its health and state transitions accordingly.
+
 ## OnTriggerEnter(Collider other)
 ```C#
 void OnTriggerEnter(Collider other)
@@ -369,6 +421,8 @@ void OnTriggerEnter(Collider other)
     
 }
 ```
+
+The OnTriggerEnter function is called when another collider enters the collider of the boss. It first checks if the entering collider has a tag 'Water'. If it does, it inflicts damage on the boss using the DamageBoss() function, with the amount of damage specified by the waterDamage variable. Additionally, it destroys the game object associated with the entering collider (presumably representing water) to indicate its interaction with the boss. This function is likely used to simulate the boss taking damage from water-related hazards in the game environment.
 
 ## TransitionToTransformation()
 ```C#
@@ -400,6 +454,7 @@ void TransitionToTransformation()
 
 }
 ```
+This function transitions the boss to the Transformation state. It sets the current state to "Transformation" and attempts to find a DialogueController component attached to a game object named 'DialogueStart'. If found, it starts a dialogue from the script. If not found, it logs an error message. Then, it logs a message indicating that the boss has entered the Transformation phase. Finally, it deactivates the patrolling boss model and activates the transformation boss model if they exist.
 
 ## TransitionToPhase1Bomberman()
 ```C#
@@ -415,6 +470,7 @@ void TransitionToTransformation()
      Debug.Log("Boss entered Phase 1 Part 1");
  }
 ```
+This function transitions the boss to Phase 1 Bomberman state. It sets the current state to 'Phase1_Bomberman' and adjusts the movement of the player accordingly. It also sets animation parameters to reflect the boss's state. Additionally, it logs a message indicating that the boss has entered Phase 1 Part 1.
 
 ## TransitionToPhase1Confused()
 ```C#
@@ -426,6 +482,7 @@ void TransitionToPhase1Confused()
     Debug.Log("Boss entered Phase 1 Part 2");
 }
 ```
+This function transitions the boss to Phase 1 Confused state. It sets the current state to 'Phase1_Confused' and adjusts the boss's animation parameters to reflect confusion. It also logs a message indicating that the boss has entered Phase 1 Part 2.
 
 ## TransitionToPhase2()
 ```C#
@@ -447,6 +504,7 @@ void TransitionToPhase2()
     }
 }
 ```
+This function transitions the boss to Phase 2 state. It sets the current state to 'Phase2' and starts tile animation if the tileManager is not null. It logs a message indicating that the boss has entered Phase 2.
 
 ## TransitionToDestruction()
 ```C#
@@ -465,6 +523,7 @@ void TransitionToDestruction()
     destructionTimer = destructionDuration;
 }
 ```
+This function transitions the boss to the Destruction state. It sets the current state to 'Destruction' and stops tile animation if the tileManager is not null. It logs a message indicating that the boss has entered the Destruction phase and resets the destruction timer.
 
 ## TransitionToPhase3LArmSmash()
 ```C#
@@ -474,6 +533,7 @@ void TransitionToPhase3LArmSmash()
     Debug.Log("Boss entered Phase 3.1");
 }
 ```
+This function transitions the boss to Phase 3 Arm 1 Smash state. It sets the current state to 'Phase3_Arm1Smash' and logs a corresponding message.
 
 ## TransitionToPhase3RArmSmash()
 ```C#
@@ -483,6 +543,7 @@ void TransitionToPhase3RArmSmash()
     Debug.Log("Boss entered Phase 3.2");
 }
 ```
+This function transitions the boss to Phase 3 Arm 2 Smash state. It sets the current state to 'Phase3_Arm2Smash' and logs a corresponding message.
 
 ## TransitionToPhase3HeadSmash()
 ```C#
@@ -492,6 +553,7 @@ void TransitionToPhase3HeadSmash()
     Debug.Log("Boss entered Phase 3.3");
 }
 ```
+This function transitions the boss to Phase 3 Head Smash state. It sets the current state to 'Phase3_HeadSmash' and logs a corresponding message.
 
 ## TransitionToDefeated()
 ```C#
@@ -524,9 +586,10 @@ void TransitionToDefeated()
     playerMovement.xLocked = false;
 }
 ```
+This function transitions the boss to the Defeated state. It sets the current state to 'Defeated', updates the UI if bossStateText is not null, starts a dialogue from the script if a DialogueController component is found on a game object named 'DialogueEnd', and destroys the boss game object if its health is below or equal to the third target hit threshold. Finally, it locks the player's movement in the y-axis and unlocks it in the x-axis.
 
 ## Future Expansion
-N/A
+Phase 1 & 3 logic to be added when completed, along with any other required boss behaviours/animations.
 
 
 ## Full Code Reference
@@ -638,7 +701,7 @@ public class BossController : MonoBehaviour
                 }
                 break;
             case BossState.Phase1_Bomberman:
-                bossAnimator.SetBool("isIdle", true); //change to correct anim & parameter when available
+                bossAnimator.SetBool("isIdle", true); 
                 bossAnimator.SetBool("isSearching", false);
                 if (!floorDetector.isOnFloor3)
                 {
