@@ -2,7 +2,7 @@
 ###### Author: Shahrzad Beevis
 ###### Last Updated: 14/05/2024
 ## Overview
-*A script that manages the behaviouir of filling a barrel when a waterfall collides with it.*
+*A script that manages the behaviour of filling a barrel when a waterfall collides with it.*
 
 ## Dependencies
 N/A
