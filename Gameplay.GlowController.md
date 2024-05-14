@@ -21,7 +21,7 @@ N/A
 * Full Code Reference
 
 ## Use case
-Explain
+This script can be used to enable and disable the glow effect smoothly based on in game events such as interactions or environmental changes
 
 ## Breakdown of Code
 ## Using Statements
@@ -102,7 +102,7 @@ private IEnumerator FadeEmission(float startIntensity, float endIntensity, float
     }
     glowMaterial.SetFloat("_Opacity", endIntensity);
 }
-
+```
 This coroutine handles the core functionality of fading the emission intensity of the material. It takes three parameters: startIntensity, endIntensity, and duration, representing the initial intensity, target intensity, and duration of the fade, respectively. Within a while loop, it interpolates between the start and end intensities over the specified duration using Mathf.Lerp(). During each iteration, it updates the _Opacity property of the glow material to reflect the interpolated intensity value. Upon reaching the end of the duration, it sets the emission intensity to the target value, completing the fade effect seamlessly.
 
 ## Future Expansion
