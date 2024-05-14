@@ -114,7 +114,7 @@ void Start()
     tileManager = FindObjectOfType<TileManager>();
     if (tileManager == null)
     {
-        Debug.LogError("TileManager not found in the scene. Boss behavior may not work correctly.");
+        Debug.LogError("TileManager not found in the scene. Boss behaviour may not work correctly.");
     }
     playerMovement = FindObjectOfType<GridBasedMovement1>();
     floorDetector = FindObjectOfType<FloorDetector>();
@@ -598,7 +598,7 @@ public class BossController : MonoBehaviour
         tileManager = FindObjectOfType<TileManager>();
         if (tileManager == null)
         {
-            Debug.LogError("TileManager not found in the scene. Boss behavior may not work correctly.");
+            Debug.LogError("TileManager not found in the scene. Boss behaviour may not work correctly.");
         }
         playerMovement = FindObjectOfType<GridBasedMovement1>();
         floorDetector = FindObjectOfType<FloorDetector>();
