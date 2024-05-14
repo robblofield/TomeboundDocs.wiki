@@ -153,7 +153,8 @@ private void Awake()
     playerActions.Player.ObjectInteraction.performed += ctx => HandleDialogueInteraction(ctx);
 }
 ```
-This method is called when the script instance is being loaded. It initialises the playerActions variable with a new instance of PlayerInputActions. It then subscribes to the 'ObjectInteraction' action performed by the player input actions, linking it to the HandleDialogueInteraction(ctx) method.
+This method is called when the script is initialised. It creates a new instance of PlayerInputActions and assigns it to the playerActions variable. Then, it subscribes to the 'ObjectInteraction' action performed by the player input actions, linking it to the HandleDialogueInteraction(ctx) method. This ensures that the script can respond to player interactions.
+
 
 ## OnEnable()
 ```C#
@@ -162,7 +163,7 @@ private void OnEnable()
     playerActions.Player.Enable();
 }
 ```
-This method is called when the object becomes enabled and active. It enables the player input actions, allowing interaction with the dialogue.
+This method is invoked when the script's GameObject becomes enabled and active. It enables the player input actions, allowing the player to interact with the dialogue system.
 
 ## OnDisable()
 ```C#
@@ -172,7 +173,7 @@ private void OnDisable()
 }
 
 ```
-This method is called when the object becomes disabled or inactive. It disables the player input actions, preventing further interaction with the dialogue when it's not active.
+This method is called when the script's GameObject becomes disabled or inactive. It disables the player input actions, preventing further interaction with the dialogue system while it's inactive.
 
 ## Start()
 ```C#
@@ -183,7 +184,7 @@ This method is called when the object becomes disabled or inactive. It disables 
      playerMovement = FindObjectOfType<GridBasedMovement1>();
  }
 ```
-This method is called before the first frame update. It attempts to retrieve references to the DepthOfField and ColorAdjustments components from the assigned Volume component. It also finds and assigns the GridBasedMovement1 component to the playerMovement variable.
+This method is executed before the first frame update. It attempts to retrieve references to the DepthOfField and ColorAdjustments components from the assigned Volume component. These components are used to control post-processing effects. Additionally, it finds and assigns the GridBasedMovement1 component to the playerMovement variable, enabling interaction with the player's movement.
 
 ## HandleDialogueInteraction(InputAction.CallbackContext context)
 ```C#
@@ -203,7 +204,7 @@ This method is called before the first frame update. It attempts to retrieve ref
       }
   }
 ```
-This method is called when the player interacts with the dialogue. It checks if the dialogue has started and been called. If so, it checks if a typing coroutine is running. If it is, it stops the coroutine and displays the full sentence. If not, it proceeds to the next sentence.
+This method is triggered when the player interacts with the dialogue system. It checks if the dialogue has started and been called. If both conditions are met, it checks if a typing coroutine is currently running. If so, it stops the coroutine and displays the full sentence instantly. If not, it proceeds to display the next sentence.
 
 ## StartDialogueFromScript()
 ```C#
@@ -229,7 +230,7 @@ public void StartDialogueFromScript()
 
 ```
 
-This method is used to start the dialogue from an external script. It sets dialogueCalled to true and displays the full sentence or proceeds to the next sentence if no typing coroutine is running. It also sets dialogueStarted to true and locks the player's movement on the x and y axes.
+This method is intended to start the dialogue from an external script. It sets dialogueCalled to true, indicating that the dialogue has been initiated externally. It then checks if a typing coroutine is currently running. If so, it stops the coroutine and displays the full sentence instantly. If not, it proceeds to display the next sentence. Additionally, it sets dialogueStarted to true and locks the player's movement on the x and y axes.
 
 ## IEnumerator LerpFocalLengthAndContrast(float targetFocalValue, float targetContrastValue)
 ```C#
@@ -253,7 +254,7 @@ private IEnumerator LerpFocalLengthAndContrast(float targetFocalValue, float tar
     colorAdjustments.contrast.value = targetContrastValue;
 }
 ```
-This coroutine gradually changes the camera's focal length and contrast to the specified target values over time using linear interpolation (lerp).
+This coroutine smoothly transitions the camera's focal length and contrast to the specified target values over time. It calculates the interpolation between the initial and target values based on the specified lerp speed. This function is used to create dynamic visual effects during dialogue sequences.
 
 ## NextSentence()
 ```C#
@@ -272,7 +273,7 @@ This coroutine gradually changes the camera's focal length and contrast to the s
    }
 
 ```
-This method displays the next sentence in the dialogue. If there are more sentences left, it updates the speaker's text and starts typing out the sentence. If it's the last sentence, it ends the dialogue and starts the coroutine to deactivate the dialogue interface.
+This method displays the next sentence in the dialogue sequence. If there are more sentences remaining, it updates the speaker's text and starts a coroutine to gradually display the sentence characters. If it's the last sentence, it triggers the end of the dialogue sequence.
 
 ## IEnumerator EndDialogueCoroutine()
 ```C#
@@ -283,7 +284,7 @@ private IEnumerator EndDialogueCoroutine()
     DeactivateGameObject();
 }
 ```
-This coroutine handles end-of-dialogue effects, such as smoothly transitioning post-processing effects back to their initial values.
+This coroutine manages the end of the dialogue sequence. It smoothly transitions post-processing effects back to their initial values over time, creating a visually pleasing transition. After the transition is complete, it deactivates the dialogue GameObject.
 
 ## EndDialogue()
 ```C#
@@ -304,7 +305,7 @@ private void EndDialogue()
     }
 }
 ```
-This method ends the dialogue. If there are more sentences left, it starts the coroutine to deactivate speaker backgrounds with a delay. If it's the last sentence, it sets dialogueEnded to true and deactivates speaker backgrounds and clears speaker texts.
+This method handles the conclusion of the dialogue sequence. If there are more sentences remaining, it starts a coroutine to deactivate speaker backgrounds with a delay. If it's the last sentence, it sets dialogueEnded to true and deactivates speaker backgrounds, clearing the speaker text.
 
 ## IEnumerator DeactivateBackgroundWithDelay()
 ```C#
@@ -324,7 +325,7 @@ private IEnumerator DeactivateBackgroundWithDelay()
     }
 }
 ```
-This coroutine deactivates speaker backgrounds after a specified delay. It triggers the exit animation for the current speaker and deactivates speaker backgrounds.
+This coroutine deactivates speaker backgrounds after a specified delay. It triggers the exit animation for the current speaker's background and deactivates both speaker backgrounds. This delay creates a smooth transition between sentences.
 
 ## IEnumerator WriteSentence()
 ```C#
@@ -350,7 +351,7 @@ private IEnumerator WriteSentence()
     DisplayFullSentence();
 }
 ```
-This coroutine gradually writes out each character of the current sentence, simulating a typing animation. It sets the speaker's background and triggers the enter animation before typing out the sentence.
+This coroutine simulates a typing animation by gradually displaying each character of the current sentence. It sets the speaker's background, triggers the enter animation, and then iterates through the characters of the sentence, displaying them with a delay determined by the dialogue speed.
 
 ## DisplayFullSentence()
 ```C#
@@ -363,7 +364,7 @@ This coroutine gradually writes out each character of the current sentence, simu
      typingCoroutine = null;
  }
 ```
-This method displays the full sentence instantly without typing animation. It updates the speaker's text and moves to the next sentence.
+This method instantly displays the full sentence without a typing animation. It updates the speaker's text and moves to the next sentence in the dialogue sequence.
 
 ## SetSpeakerBackground(int speaker)
 ```C#
@@ -381,7 +382,7 @@ private void SetSpeakerBackground(int speaker)
     }
 }
 ```
-This method sets the background for the current speaker based on the provided speaker index. It activates the background for the appropriate speaker and deactivates the other speaker's background.
+This method sets the background for the current speaker based on the provided speaker index. It activates the background for the appropriate speaker and deactivates the background for the other speaker, ensuring that only the relevant background is displayed.
 
 ## UpdateSpeakerText(int speaker)
 ```C#
@@ -399,7 +400,7 @@ This method sets the background for the current speaker based on the provided sp
       }
   }
 ```
-This method updates the speaker's text display based on the provided speaker index. It clears the text for the inactive speaker.
+This method updates the text display for the specified speaker. It clears the text for the inactive speaker, ensuring that only the text for the current speaker is visible.
 
 ## IEnumerator StartDialogueAfterDelay(float delay)
 ```C#
@@ -410,7 +411,7 @@ private IEnumerator StartDialogueAfterDelay(float delay)
 }
 
 ```
-This coroutine starts the dialogue after a specified delay. It waits for the delay and then proceeds to display the next sentence.
+This coroutine introduces a delay before starting the dialogue sequence. After the specified delay, it proceeds to display the next sentence in the dialogue sequence.
 
 ## DeactivateGameObject()
 ```C#
@@ -419,7 +420,7 @@ private void DeactivateGameObject()
     gameObject.SetActive(false);
 }
 ```
-This method deactivates the game object the script is attached to, effectively hiding the dialogue interface.
+This method deactivates the GameObject to which the script is attached, effectively hiding the dialogue interface from the player. This is used to conclude the dialogue sequence or hide the dialogue interface when it's no longer needed.
 
 ## Future Expansion
 N/A
