@@ -2,7 +2,7 @@
 ###### Author: Shahrzad Beevis
 ###### Last Updated: 14/05/2024
 ## Overview
-* This script defines an event, which is triggered when an animation associated with the GameObject is finished. 
+*This script defines an event, which is triggered when an animation associated with the GameObject is finished.* 
 
 ## Dependencies
 * N/A
